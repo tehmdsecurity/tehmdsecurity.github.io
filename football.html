@@ -9,8 +9,7 @@
 .logo{font-size:34px;font-weight:900;letter-spacing:2px}.logo span{color:#22ff88}
 .sub{letter-spacing:5px;font-size:13px;color:#d1d5db}
 .icon{background:#0b1f14;border:1px solid #ffffff22;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:20px}
-.hero{margin-top:18px;border-radius:26px;overflow:hidden;min-height:210px;
-background:linear-gradient(90deg,rgba(0,0,0,.88),rgba(0,0,0,.15)),url('https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=1200') center/cover}
+.hero{margin-top:18px;border-radius:26px;overflow:hidden;min-height:210px;background:linear-gradient(90deg,rgba(0,0,0,.88),rgba(0,0,0,.15)),url('https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=1200') center/cover}
 .heroText{padding:28px 22px}.heroText h1{font-size:34px;margin:6px 0}.heroText span{color:#22ff88}
 .tabs{display:flex;gap:8px;margin:22px 0 14px;overflow:auto;scrollbar-width:none}
 .tabs button{background:none;border:0;color:#cbd5e1;font-weight:bold;font-size:16px;padding:10px 16px;white-space:nowrap;border-radius:22px}
@@ -28,13 +27,11 @@ h2{margin:26px 0 14px}.small{color:#9ca3af;font-size:13px;text-align:center}
 .mrow{display:flex;justify-content:space-between;align-items:center;font-weight:900}
 .mrow img{width:32px;height:32px;object-fit:contain;vertical-align:middle}
 .minute{color:#22ff88}.tab{display:none}.tab.active{display:block}
-.pitch{min-height:500px;background:repeating-linear-gradient(0deg,#087a38 0 55px,#066b31 55px 110px);
-border:2px solid #ffffff44;border-radius:24px;padding:24px 8px;position:relative;overflow:hidden;text-align:center}
+.pitch{min-height:500px;background:repeating-linear-gradient(0deg,#087a38 0 55px,#066b31 55px 110px);border:2px solid #ffffff44;border-radius:24px;padding:24px 8px;position:relative;overflow:hidden;text-align:center}
 .pitch:before{content:"";position:absolute;left:0;right:0;top:50%;height:2px;background:#ffffff44}
 .pitch:after{content:"";position:absolute;left:50%;top:50%;width:135px;height:135px;border:2px solid #ffffff44;border-radius:50%;transform:translate(-50%,-50%)}
 .player{position:relative;z-index:2;display:inline-block;width:31%;vertical-align:top;text-align:center;margin:14px 0;font-size:12px;font-weight:bold;text-shadow:0 2px 5px #000}
-.player img,.player b{width:62px;height:62px;border-radius:50%;object-fit:cover;object-position:top;background:#fff;color:#000;
-display:grid;place-items:center;margin:auto;border:3px solid #22ff88;box-shadow:0 8px 20px #0009}
+.player img,.player b{width:62px;height:62px;border-radius:50%;object-fit:cover;object-position:top;background:#fff;color:#000;display:grid;place-items:center;margin:auto;border:3px solid #22ff88;box-shadow:0 8px 20px #0009}
 .player em{display:inline-block;background:#22ff88;color:#000;border-radius:8px;padding:2px 7px;font-style:normal;margin-top:4px}
 .wait{position:relative;z-index:2;padding-top:190px;text-align:center;font-weight:bold}
 table{width:100%;border-collapse:collapse;background:#0a1710;border-radius:18px;overflow:hidden}
@@ -45,8 +42,7 @@ td,th{padding:12px 8px;border-bottom:1px solid #ffffff14;text-align:left}th{colo
 .newsItem{display:flex;gap:13px;background:#0a1710;border-radius:19px;padding:11px;margin:11px 0}
 .newsItem img{width:96px;height:80px;object-fit:cover;border-radius:14px}
 iframe{width:100%;height:640px;border:0;border-radius:22px;background:#111}
-.bottom{position:fixed;left:0;right:0;bottom:0;background:rgba(2,18,10,.95);backdrop-filter:blur(15px);
-display:flex;justify-content:space-around;padding:11px 4px;border-top:1px solid #22ff8833;z-index:10}
+.bottom{position:fixed;left:0;right:0;bottom:0;background:rgba(2,18,10,.95);backdrop-filter:blur(15px);display:flex;justify-content:space-around;padding:11px 4px;border-top:1px solid #22ff8833;z-index:10}
 .bottom a{color:#cbd5e1;text-decoration:none;text-align:center;font-size:11px}.bottom b{display:block;font-size:23px}
 .bottom a.active{color:#22ff88}#detail{display:none}
 </style></head><body>
@@ -113,6 +109,17 @@ arts.slice(1,10).map(a=>`<div class="newsItem"><img src="${a.images?.[0]?.url||'
 <div><b>${a.headline}</b><p class="small" style="text-align:left">${a.description||''}</p></div></div>`).join(''):'News haipatikani.';
 }catch(e){news.innerText='News haipatikani.'}
 }
+async function loadPhotos(){
+document.querySelectorAll('.playerPhoto').forEach(async el=>{
+let name=el.dataset.name;
+try{
+let d=await get('https://www.thesportsdb.com/api/v1/json/3/searchplayers.php?p='+encodeURIComponent(name));
+let p=d.player?.[0];
+let src=p?.strCutout||p?.strThumb||p?.strRender;
+if(src){let img=document.createElement('img');img.src=src;el.replaceWith(img)}
+}catch(e){}
+});
+}
 async function lineup(id){detail.style.display='block';detail.innerHTML='<h2>Match Centre</h2>Inapakia lineup...';
 detail.scrollIntoView({behavior:'smooth'});
 try{let d=await get(`https://site.api.espn.com/apis/site/v2/sports/soccer/${league}/summary?event=${id}`);
@@ -121,13 +128,13 @@ detail.innerHTML='<h2>Lineups</h2>'+(((d.rosters||[]).map(r=>{
 let starters=(r.roster||[]).filter(p=>p.starter);
 if(!starters.length)starters=(r.roster||[]).slice(0,11);
 return `<h3>${r.team.displayName} <span style="color:#22ff88">${r.formation||''}</span></h3>
-<div class="pitch">${starters.length?starters.map(p=>{
-let photo=p.athlete.headshot?.href||(p.athlete.id?`https://a.espncdn.com/i/headshots/soccer/players/full/${p.athlete.id}.png`:'');
-return `<span class="player">${photo?`<img src="${photo}" onerror="this.outerHTML='<b>${p.jersey||''}</b>'">`:`<b>${p.jersey||''}</b>`}
-${p.athlete.shortName||p.athlete.displayName}<br><em>${p.jersey||''} ${p.position?.abbreviation||''}</em></span>`}).join('')
+<div class="pitch">${starters.length?starters.map(p=>
+`<span class="player"><b class="playerPhoto" data-name="${p.athlete.displayName}">${p.jersey||''}</b>
+${p.athlete.shortName||p.athlete.displayName}<br><em>${p.jersey||''} ${p.position?.abbreviation||''}</em></span>`).join('')
 :'<div class="wait">⏳ Lineup bado haijatoka<br><span class="small">Itatoka dakika 60 kabla ya mechi</span></div>'}</div>
 <h3>Substitutes</h3><p>${(r.roster||[]).filter(p=>!p.starter).map(p=>p.athlete.shortName).join(' • ')||'Bado haijatoka'}</p>`}).join(''))
 ||'Lineup bado haijatoka.')+(ev?'<h2>Matukio</h2>'+ev:'');
+loadPhotos();
 }catch(e){detail.innerHTML='Lineup haipatikani.'}}
 loadAll();setInterval(loadAll,60000);
 </script></body></html>
