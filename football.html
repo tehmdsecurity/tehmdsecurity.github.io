@@ -15,13 +15,12 @@
 #toast{display:none;position:fixed;left:16px;right:16px;top:16px;z-index:99;background:#111827;border:1px solid #22ff88;border-radius:20px;padding:16px;box-shadow:0 25px 60px #000;font-weight:bold}
 .logo{font-size:38px;font-weight:900;letter-spacing:2px}.logo span{color:#22ff88}
 .sub{letter-spacing:6px;font-size:14px;color:#e5e7eb}
-.hero{margin-top:20px;border-radius:28px;overflow:hidden;position:relative;min-height:245px;background:linear-gradient(90deg,rgba(0,25,12,.96) 35%,rgba(0,0,0,.05)),url('https://images.unsplash.com/photo-1522778119026-d647f0596c20?w=1200') center/cover}
-.heroText{position:relative;z-index:3;padding:26px 18px;width:46%;text-shadow:0 3px 12px #000}
-.heroText h1{font-size:31px;line-height:1.05;margin:8px 0}.heroText h1 span{color:#22ff88}
+.hero{margin-top:20px;border-radius:28px;overflow:hidden;position:relative;min-height:340px;background:linear-gradient(180deg,rgba(0,25,12,.92),rgba(0,0,0,.1) 65%),url('https://images.unsplash.com/photo-1522778119026-d647f0596c20?w=1200') center/cover}
+.heroText{position:relative;z-index:3;padding:24px 20px;width:100%;text-shadow:0 3px 12px #000}
+.heroText h1{font-size:36px;line-height:1.05;margin:8px 0}.heroText h1 span{color:#22ff88}
 .live{color:#22ff88;font-weight:900}
-.players{position:absolute;right:0;bottom:0;z-index:2;display:flex;align-items:flex-end;width:64%;justify-content:flex-end}
-.players img{height:138px;width:auto;object-fit:contain;margin-left:-58px;filter:drop-shadow(0 12px 14px #000)}
-.players img:first-child{margin-left:0}
+.players{position:absolute;left:0;right:0;bottom:0;z-index:2;display:flex;align-items:flex-end;width:100%}
+.players img{height:165px;width:14.28%;object-fit:contain;object-position:bottom;margin-left:0;filter:drop-shadow(0 12px 14px #000)}
 .secHead{display:flex;justify-content:space-between;align-items:center;margin:28px 0 14px}
 .secHead h2{margin:0}.secHead a{color:#22ff88;text-decoration:none;font-weight:bold}
 .tourGrid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
@@ -130,12 +129,13 @@ async function enableNotif(){if(!('Notification' in window))return alert('Simu h
 function addNotif(icon,title,body){notifs.unshift({icon,title,body});notifCount.innerText=notifs.length;notifList.innerHTML=notifs.slice(0,10).map(n=>`<div class="notif"><div class="notifIcon">${n.icon}</div><div><b>${n.title}</b><br><small>${n.body}</small></div></div>`).join('');let t=document.getElementById('toast');t.innerHTML=icon+' '+title+'<br><small style="color:#9ca3af">'+body+'</small>';t.style.display='block';setTimeout(()=>t.style.display='none',5000);if(navigator.vibrate)navigator.vibrate([200,100,200]);if('Notification' in window&&Notification.permission=='granted')new Notification(title,{body:body})}
 function checkGoals(events){events.forEach(e=>{let c=e.competitions[0],a=c.competitors[0],b=c.competitors[1];let score=a.score+'-'+b.score,old=oldScores[e.id];let name=a.team.displayName+' vs '+b.team.displayName;if(old&&old!=score&&old!='FT')addNotif('⚽','GOAL scored',name+'  '+score);if(!old&&e.status.type.state=='in')addNotif('🟢','Match Started',name+' is live now • '+score);if(old&&e.status.type.state=='post'&&old!='FT'){addNotif('⏰','Full Time',name+' ended '+score);score='FT'}oldScores[e.id]=score})}
 async function get(u){return (await fetch(u)).json()}
+function statusLabel(x){if(x.status.type.state=='pre')return '🗓️ SCHEDULED';if(x.status.type.state=='in')return '🔴 LIVE '+(x.status.displayClock||'');return '⏰ FT'}
 async function loadAll(){
 try{let fmt=x=>x.toISOString().slice(0,10).replaceAll('-','');let today=new Date(),later=new Date(Date.now()+60*864e5);let range=league.startsWith('caf')?`?dates=${fmt(today)}-${fmt(later)}&limit=50`:'';
 let d=await get(`https://site.api.espn.com/apis/site/v2/sports/soccer/${league}/scoreboard${range}`);let events=d.events||[],e=events[0];checkGoals(events);
 if(e){let c=e.competitions[0],a=c.competitors[0],b=c.competitors[1];
-featured.innerHTML=`<div class="featured" onclick="lineup('${e.id}')"><div class="live">● ${d.leagues?.[0]?.name||'FOOTBALL'} • ${e.status.type.detail}</div><div class="scoreRow"><div><img src="${a.team.logo||''}"><br>${a.team.displayName}</div><div class="bigScore">${a.score} - ${b.score}</div><div><img src="${b.team.logo||''}"><br>${b.team.displayName}</div></div><div class="small">${new Date(e.date).toLocaleString()}<br>${c.venue?.fullName||''} • Bonyeza kuona Lineup</div><br><div class="bar"><i></i></div></div>`;
-matches.innerHTML=events.map(x=>{let c=x.competitions[0],a=c.competitors[0],b=c.competitors[1];return `<div class="match" onclick="lineup('${x.id}')"><div class="mrow"><span>${a.team.abbreviation} <img src="${a.team.logo||''}"></span><span>${a.score} - ${b.score}</span><span><img src="${b.team.logo||''}"> ${b.team.abbreviation}</span><span class="minute">${x.status.displayClock||x.status.type.shortDetail}</span></div><div class="small">${a.team.displayName} vs ${b.team.displayName}<br>${new Date(x.date).toLocaleString()}</div></div>`}).join('');
+featured.innerHTML=`<div class="featured" onclick="lineup('${e.id}')"><div class="live">${statusLabel(e)} • ${d.leagues?.[0]?.name||'FOOTBALL'}</div><div class="scoreRow"><div><img src="${a.team.logo||''}"><br>${a.team.displayName}</div><div class="bigScore">${a.score} - ${b.score}</div><div><img src="${b.team.logo||''}"><br>${b.team.displayName}</div></div><div class="small">${new Date(e.date).toLocaleString()}<br>${c.venue?.fullName||''} • Bonyeza kuona Lineup</div><br><div class="bar"><i></i></div></div>`;
+matches.innerHTML=events.map(x=>{let c=x.competitions[0],a=c.competitors[0],b=c.competitors[1];return `<div class="match" onclick="lineup('${x.id}')"><div class="mrow"><span>${a.team.abbreviation} <img src="${a.team.logo||''}"></span><span>${a.score} - ${b.score}</span><span><img src="${b.team.logo||''}"> ${b.team.abbreviation}</span><span class="minute">${statusLabel(x)}</span></div><div class="small">${a.team.displayName} vs ${b.team.displayName}<br>${new Date(x.date).toLocaleString()}</div></div>`}).join('');
 }else{featured.innerHTML='<div class="featured">Hakuna mechi zinazokuja kwenye tournament hii kwa sasa.</div>';matches.innerHTML=''}
 }catch(e){featured.innerHTML='<div class="featured">Hakuna mechi zinazokuja kwenye tournament hii kwa sasa.</div>';matches.innerHTML=''}
 try{let s=await get(`https://site.api.espn.com/apis/v2/sports/soccer/${league}/standings`);let rows=s.children?.[0]?.standings?.entries||s.standings?.entries||[];
