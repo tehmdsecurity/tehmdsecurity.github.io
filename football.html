@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TEH MD FOOTBALL LIVE</title>
+<style>
+body{margin:0;background:#000;color:#fff;font-family:Arial}
+header{position:sticky;top:0;background:#000;padding:15px;border-bottom:1px solid #00ff88;display:flex;justify-content:space-between;z-index:5}
+.logo{font-weight:900}.logo span{color:#00ff88}
+.hero{text-align:center;padding:30px 15px;background:radial-gradient(circle,#052e16,#000 70%)}
+h1{margin:5px;font-size:36px}h1 span{color:#00ff88}
+select,button{padding:13px;border-radius:12px;border:1px solid #00ff88;background:#020617;color:#fff;font-weight:bold;margin:4px}
+button{background:#00ff88;color:#000}
+section{max-width:1000px;margin:auto;padding:20px 14px}
+h2{color:#00ff88;text-align:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.card{background:#020617;border:1px solid #065f46;border-radius:16px;padding:16px;cursor:pointer}
+.team{display:flex;justify-content:space-between;font-size:18px;margin:10px 0}
+.score{color:#00ff88;font-size:24px;font-weight:900}
+.live{color:#ff004c;font-weight:900}.small{color:#9ca3af;font-size:13px}
+table{width:100%;border-collapse:collapse;background:#020617}
+td,th{padding:10px;border-bottom:1px solid #1f2937;text-align:left}
+img{width:100%;border-radius:12px}
+a{color:#00ff88}
+#detail{display:none;background:#020617;border:1px solid #00ff88;border-radius:16px;padding:18px}
+footer{text-align:center;color:#9ca3af;padding:25px}
+</style></head><body>
+
+<header><div class="logo">⚽ TEH MD <span>FOOTBALL</span></div><a href="index.html">🏠 Home</a></header>
+<div class="hero"><div style="font-size:55px">⚽💀</div>
+<h1>TEH MD <span>LIVE FOOTBALL</span></h1>
+<p>LiveScore • Lineup • Standing • News • Highlights</p>
+<select id="league" onchange="loadAll()">
+<option value="eng.1">🏴󠁧󠁢󠁥󠁮󠁧󠁿 Premier League</option>
+<option value="esp.1">🇪🇸 La Liga</option>
+<option value="ita.1">🇮🇹 Serie A</option>
+<option value="ger.1">🇩🇪 Bundesliga</option>
+<option value="fra.1">🇫🇷 Ligue 1</option>
+<option value="uefa.champions">⭐ Champions League</option>
+<option value="tan.1">🇹🇿 Tanzania Premier League</option>
+<option value="ned.1">🇳🇱 Eredivisie</option>
+<option value="por.1">🇵🇹 Primeira Liga</option>
+<option value="usa.1">🇺🇸 MLS</option>
+</select>
+<button onclick="loadAll()">🔄 Refresh</button>
+<p class="small" id="updated"></p></div>
+
+<section><h2>🔴 LIVE SCORE / MECHI</h2><div id="matches" class="grid">Inapakia...</div></section>
+<section><div id="detail"></div></section>
+<section><h2>🏆 LEAGUE STANDING</h2><div id="standing">Inapakia...</div></section>
+<section><h2>📰 SPORT NEWS</h2><div id="news" class="grid">Inapakia...</div></section>
+<section style="text-align:center"><h2>🎬 HIGHLIGHTS</h2>
+<button onclick="highlights()">⚽ Highlights za Ligi Hii</button>
+<button onclick="window.open('https://www.youtube.com/results?search_query=Simba+Yanga+highlights')">🇹🇿 Simba / Yanga</button>
+</section>
+<footer>Data: ESPN • TEH MD Football © 2026</footer>
+
+<script>
+const $=id=>document.getElementById(id);
+async function get(u){let r=await fetch(u);return r.json()}
+async function loadAll(){let l=$('league').value;
+$('updated').innerText='Inasasisha...';
+try{
+let d=await get(`https://site.api.espn.com/apis/site/v2/sports/soccer/${l}/scoreboard`);
+let ev=d.events||[];
+$('matches').innerHTML=ev.length?ev.map(e=>{
+let c=e.competitions[0],a=c.competitors[0],b=c.competitors[1];
+let st=e.status.type.state=='in'?`<span class="live">🔴 LIVE ${e.status.displayClock}</span>`:e.status.type.detail;
+return `<div class="card" onclick="lineup('${e.id}')">
+<div>${st}</div><div class="small">${new Date(e.date).toLocaleString()}</div>
+<div class="team"><span>${a.team.displayName}</span><span class="score">${a.score}</span></div>
+<div class="team"><span>${b.team.displayName}</span><span class="score">${b.score}</span></div>
+<b style="color:#00ff88">👥 Bonyeza kuona Lineup</b></div>`}).join('')
+:'<div class="card">Hakuna mechi leo kwenye ligi hii.</div>';
+}catch(e){$('matches').innerHTML='<div class="card">Imeshindwa kupakia mechi.</div>'}
+
+try{
+let s=await get(`https://site.api.espn.com/apis/v2/sports/soccer/${l}/standings`);
+let rows=s.children?.[0]?.standings?.entries||s.standings?.entries||[];
+$('standing').innerHTML=rows.length?`<table><tr><th>#</th><th>Team</th><th>P</th><th>W</th><th>D</th><th>L</th><th>Pts</th></tr>`+
+rows.map((r,i)=>{let v=n=>r.stats.find(x=>x.name==n)?.value??'-';
+return `<tr><td>${i+1}</td><td>${r.team.displayName}</td><td>${v('gamesPlayed')}</td><td>${v('wins')}</td><td>${v('ties')}</td><td>${v('losses')}</td><td><b>${v('points')}</b></td></tr>`}).join('')+'</table>'
+:'Standing haipatikani kwa ligi hii.';
+}catch(e){$('standing').innerText='Standing haipatikani.'}
+
+try{
+let n=await get(`https://site.api.espn.com/apis/site/v2/sports/soccer/${l}/news`);
+$('news').innerHTML=(n.articles||[]).slice(0,9).map(a=>`<div class="card">
+${a.images?.[0]?`<img src="${a.images[0].url}">`:''}
+<h3>${a.headline}</h3><p class="small">${a.description||''}</p>
+<a target="_blank" href="${a.links.web.href}">Soma zaidi →</a></div>`).join('');
+}catch(e){$('news').innerText='News haipatikani.'}
+$('updated').innerText='Imesasishwa: '+new Date().toLocaleTimeString();
+}
+async function lineup(id){let l=$('league').value;$('detail').style.display='block';
+$('detail').innerHTML='Inapakia lineup...';$('detail').scrollIntoView({behavior:'smooth'});
+try{let d=await get(`https://site.api.espn.com/apis/site/v2/sports/soccer/${l}/summary?event=${id}`);
+let rosters=d.rosters||[];
+$('detail').innerHTML='<h2>👥 LINEUP</h2>'+(rosters.length?rosters.map(r=>
+`<h3 style="color:#00ff88">${r.team.displayName} (${r.formation||''})</h3>`+
+(r.roster||[]).map(p=>`<div>${p.starter?'⭐':'🪑'} ${p.jersey||''} ${p.athlete.displayName} <span class="small">${p.position?.abbreviation||''}</span></div>`).join('')
+).join('<hr>'):'Lineup bado haijatoka. Jaribu karibu na mechi kuanza.');
+}catch(e){$('detail').innerHTML='Lineup haipatikani.'}}
+function highlights(){let name=$('league').selectedOptions[0].text;
+window.open('https://www.youtube.com/results?search_query='+encodeURIComponent(name+' highlights today'))}
+loadAll();setInterval(loadAll,60000);
+</script></body></html>
