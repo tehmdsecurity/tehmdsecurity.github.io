@@ -15,25 +15,26 @@
 #toast{display:none;position:fixed;left:16px;right:16px;top:16px;z-index:99;background:#111827;border:1px solid #22ff88;border-radius:20px;padding:16px;box-shadow:0 25px 60px #000;font-weight:bold}
 .logo{font-size:38px;font-weight:900;letter-spacing:2px}.logo span{color:#22ff88}
 .sub{letter-spacing:6px;font-size:14px;color:#e5e7eb}
-.hero{margin-top:20px;border-radius:28px;overflow:hidden;position:relative;min-height:245px;background:linear-gradient(90deg,rgba(0,25,12,.96) 30%,rgba(0,0,0,.05)),url('https://images.unsplash.com/photo-1522778119026-d647f0596c20?w=1200') center/cover}
-.heroText{position:relative;z-index:3;padding:30px 22px;width:72%;text-shadow:0 3px 12px #000}
-.heroText h1{font-size:38px;line-height:1.05;margin:8px 0}.heroText h1 span{color:#22ff88}
+.hero{margin-top:20px;border-radius:28px;overflow:hidden;position:relative;min-height:245px;background:linear-gradient(90deg,rgba(0,25,12,.96) 35%,rgba(0,0,0,.05)),url('https://images.unsplash.com/photo-1522778119026-d647f0596c20?w=1200') center/cover}
+.heroText{position:relative;z-index:3;padding:30px 22px;width:58%;text-shadow:0 3px 12px #000}
+.heroText h1{font-size:36px;line-height:1.05;margin:8px 0}.heroText h1 span{color:#22ff88}
 .live{color:#22ff88;font-weight:900}
-.players{position:absolute;right:10px;bottom:12px;z-index:2;display:flex;align-items:flex-end}
-.players img{height:190px;width:88px;object-fit:cover;object-position:top;border-radius:22px;border:2px solid #22ff88;box-shadow:0 18px 35px #000}
-.players img:nth-child(2){height:215px;width:98px;margin:0 -18px;z-index:2}
+.players{position:absolute;right:4px;bottom:0;z-index:2;display:flex;align-items:flex-end}
+.players img{height:150px;width:auto;object-fit:contain;margin-left:-38px;filter:drop-shadow(0 12px 14px #000)}
+.players img:first-child{margin-left:0}
 .secHead{display:flex;justify-content:space-between;align-items:center;margin:28px 0 14px}
 .secHead h2{margin:0}.secHead a{color:#22ff88;text-decoration:none;font-weight:bold}
 .tourGrid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
-.tour{border-radius:22px;padding:18px;min-height:138px;position:relative;overflow:hidden;cursor:pointer;border:1px solid #ffffff22}
-.tour .trophy{font-size:52px;float:left;margin-right:10px}.tour b{font-size:19px}.tour small{color:#d1d5db}
+.tour{border-radius:22px;padding:18px 28px 18px 18px;min-height:150px;position:relative;overflow:hidden;cursor:pointer;border:1px solid #ffffff22}
+.tour .trophy{font-size:42px;display:block;margin-bottom:6px}
+.tour b{font-size:17px;line-height:1.2}.tour small{color:#d1d5db}
 .tour:after{content:"›";position:absolute;right:15px;top:50%;font-size:30px;color:#22ff88}
 .caf{background:radial-gradient(circle at left,#16a34a,#02120a 70%)}
 .epl{background:linear-gradient(140deg,#2e1065,#090014)}
 .laliga{background:linear-gradient(140deg,#450a0a,#120202)}
 .ucl{background:linear-gradient(140deg,#172554,#020617)}
 .tourRow{display:grid;grid-template-columns:1fr 1fr 1fr;gap:11px;margin-top:11px}
-.tourRow .tour{min-height:128px;padding:15px}.tourRow .trophy{font-size:36px;float:none;display:block;margin-bottom:8px}.tourRow b{font-size:16px}
+.tourRow .tour{min-height:128px;padding:15px}.tourRow .trophy{font-size:36px}.tourRow b{font-size:16px}
 .tabs{display:flex;gap:8px;margin:24px 0 14px;overflow:auto;scrollbar-width:none}
 .tabs button{background:none;border:0;color:#cbd5e1;font-weight:bold;font-size:16px;padding:11px 18px;white-space:nowrap;border-radius:24px}
 .tabs button.active{background:#22ff88;color:#000}
@@ -72,23 +73,23 @@ iframe{width:100%;height:640px;border:0;border-radius:22px;background:#111}
 <div class="wrap">
 <div class="topbar"><span>⌂</span><span style="margin-left:auto;margin-right:28px">＋</span><span style="margin-right:22px">▣</span>
 <div class="bell" onclick="toggleNotif()">🔔<i id="notifCount">3</i></div></div>
-
 <div id="notifPanel">
 <div style="display:flex;justify-content:space-between;align-items:center"><b>🔔 Notifications</b>
 <button onclick="enableNotif()" style="background:#22ff88;border:0;border-radius:18px;padding:8px 13px;font-weight:bold">Washa</button></div>
 <div id="notifList"><p class="small">Hakuna notification bado</p></div></div>
-
 <div class="logo">TEH MD <span>⌁</span></div><div class="sub">PULSE FOOTBALL</div>
-
 <div class="hero"><div class="heroText"><div class="live">● LIVE FOOTBALL</div>
 <h1>Every Match.<br><span>Every Moment.</span></h1>
 <p>LiveScore • Lineup • Standing</p></div>
 <div class="players">
-<img src="https://images.unsplash.com/photo-1560272564-c83b66b1ad12?w=500">
-<img src="https://images.unsplash.com/photo-1517466787929-bc90951d0974?w=500">
-<img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=500">
+<img src="https://r2.thesportsdb.com/images/media/player/cutout/m9n4ja1761512633.png" title="Lamine Yamal">
+<img src="https://r2.thesportsdb.com/images/media/player/cutout/j4ouvd1756408895.png" title="Harry Kane">
+<img src="https://r2.thesportsdb.com/images/media/player/cutout/un3jr11769182465.png" title="Haaland">
+<img src="https://r2.thesportsdb.com/images/media/player/cutout/a19jje1761592498.png" title="CR7">
+<img src="https://r2.thesportsdb.com/images/media/player/cutout/e0i2051750317027.png" title="Messi">
+<img src="https://r2.thesportsdb.com/images/media/player/cutout/zom68i1748682927.png" title="Dembele">
+<img src="https://r2.thesportsdb.com/images/media/player/cutout/n3mtrl1733644168.png" title="Mbappe">
 </div></div>
-
 <div class="secHead"><h2>— TOURNAMENTS</h2><a href="#" onclick="show('table',null,event)">See All ›</a></div>
 <div class="tourGrid">
 <div class="tour caf" onclick="pickLeague('caf.champions_league')"><span class="trophy">🏆</span>
@@ -99,14 +100,12 @@ iframe{width:100%;height:640px;border:0;border-radius:22px;background:#111}
 <div class="tour epl" onclick="pickLeague('eng.1')"><span class="trophy">🦁</span><b>Premier League</b><br><small>England</small></div>
 <div class="tour laliga" onclick="pickLeague('esp.1')"><span class="trophy">🇪🇸</span><b>La Liga</b><br><small>Spain</small></div>
 <div class="tour ucl" onclick="pickLeague('uefa.champions')"><span class="trophy">⭐</span><b>Champions League</b><br><small>Europe</small></div></div>
-
 <div class="tabs">
 <button class="active" onclick="show('live',this)">Live</button>
 <button onclick="show('table',this)">Leagues</button>
 <button onclick="show('highlights',this)">Highlights</button>
 <button onclick="show('news',this)">News</button></div>
 <div class="leagues" id="leagues"></div>
-
 <div id="tab-live" class="tab active"><div id="featured">Inapakia...</div>
 <h2>Live Now</h2><div id="matches"></div><div id="detail"></div></div>
 <div id="tab-table" class="tab"><h2>🏆 Standing</h2><div id="standing">Inapakia...</div></div>
@@ -114,101 +113,42 @@ iframe{width:100%;height:640px;border:0;border-radius:22px;background:#111}
 <iframe src="https://www.scorebat.com/embed/livescore/" allowfullscreen></iframe></div>
 <div id="tab-news" class="tab"><h2>Top Stories</h2><div id="news">Inapakia...</div></div>
 </div>
-
 <nav class="bottom">
 <a class="active" href="#" onclick="show('live',null,event)"><b>⌂</b>Home</a>
 <a href="#" onclick="show('live',null,event)"><b>🏆</b>Matches</a>
 <a href="#" onclick="show('table',null,event)"><b>◎</b>Leagues</a>
 <a href="#" onclick="show('news',null,event)"><b>▤</b>News</a>
 <a href="index.html"><b>💀</b>Profile</a></nav>
-
 <script>
 const leagues=[['eng.1','Premier League'],['esp.1','La Liga'],['ita.1','Serie A'],['ger.1','Bundesliga'],['fra.1','Ligue 1'],['uefa.champions','Champions League'],['caf.champions_league','CAF Champions'],['caf.confederation_cup','CAF Confederation'],['tan.1','Tanzania'],['ned.1','Eredivisie'],['por.1','Portugal']];
 let league='eng.1',notifs=[],oldScores={};
 document.getElementById('leagues').innerHTML=leagues.map((l,i)=>`<button data-l="${l[0]}" class="${i==0?'active':''}" onclick="pickLeague('${l[0]}')">${l[1]}</button>`).join('');
-function pickLeague(l){league=l;document.querySelectorAll('.leagues button').forEach(b=>b.classList.toggle('active',b.dataset.l==l));
-detail.style.display='none';loadAll();featured.scrollIntoView({behavior:'smooth'})}
-function show(id,btn,e){if(e)e.preventDefault();document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
-document.getElementById('tab-'+id).classList.add('active');
-if(btn){document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));btn.classList.add('active')}}
-function toggleNotif(){let p=document.getElementById('notifPanel');
-p.style.display=p.style.display=='block'?'none':'block';notifCount.innerText=0}
-async function enableNotif(){
-if(!('Notification' in window))return alert('Simu hii hairuhusu notification');
-let r=await Notification.requestPermission();
-alert(r=='granted'?'✅ Notification zimewashwa':'❌ Notification zimekataliwa');
-if(r=='granted')addNotif('⚽','TEH MD PULSE','Notification zimewashwa. Goli likiingia utaona hapa.')}
-function addNotif(icon,title,body){
-notifs.unshift({icon,title,body});notifCount.innerText=notifs.length;
-notifList.innerHTML=notifs.slice(0,10).map(n=>`<div class="notif"><div class="notifIcon">${n.icon}</div>
-<div><b>${n.title}</b><br><small>${n.body}</small></div></div>`).join('');
-let t=document.getElementById('toast');
-t.innerHTML=icon+' '+title+'<br><small style="color:#9ca3af">'+body+'</small>';
-t.style.display='block';setTimeout(()=>t.style.display='none',5000);
-if(navigator.vibrate)navigator.vibrate([200,100,200]);
-if('Notification' in window&&Notification.permission=='granted')new Notification(title,{body:body})}
-function checkGoals(events){events.forEach(e=>{
-let c=e.competitions[0],a=c.competitors[0],b=c.competitors[1];
-let score=a.score+'-'+b.score,old=oldScores[e.id];
-let name=a.team.displayName+' vs '+b.team.displayName;
-if(old&&old!=score&&old!='FT')addNotif('⚽','GOAL scored',name+'  '+score);
-if(!old&&e.status.type.state=='in')addNotif('🟢','Match Started',name+' is live now • '+score);
-if(old&&e.status.type.state=='post'&&old!='FT'){addNotif('⏰','Full Time',name+' ended '+score);score='FT'}
-oldScores[e.id]=score})}
+function pickLeague(l){league=l;document.querySelectorAll('.leagues button').forEach(b=>b.classList.toggle('active',b.dataset.l==l));detail.style.display='none';loadAll();featured.scrollIntoView({behavior:'smooth'})}
+function show(id,btn,e){if(e)e.preventDefault();document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));document.getElementById('tab-'+id).classList.add('active');if(btn){document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));btn.classList.add('active')}}
+function toggleNotif(){let p=document.getElementById('notifPanel');p.style.display=p.style.display=='block'?'none':'block';notifCount.innerText=0}
+async function enableNotif(){if(!('Notification' in window))return alert('Simu hii hairuhusu notification');let r=await Notification.requestPermission();alert(r=='granted'?'✅ Notification zimewashwa':'❌ Notification zimekataliwa');if(r=='granted')addNotif('⚽','TEH MD PULSE','Notification zimewashwa. Goli likiingia utaona hapa.')}
+function addNotif(icon,title,body){notifs.unshift({icon,title,body});notifCount.innerText=notifs.length;notifList.innerHTML=notifs.slice(0,10).map(n=>`<div class="notif"><div class="notifIcon">${n.icon}</div><div><b>${n.title}</b><br><small>${n.body}</small></div></div>`).join('');let t=document.getElementById('toast');t.innerHTML=icon+' '+title+'<br><small style="color:#9ca3af">'+body+'</small>';t.style.display='block';setTimeout(()=>t.style.display='none',5000);if(navigator.vibrate)navigator.vibrate([200,100,200]);if('Notification' in window&&Notification.permission=='granted')new Notification(title,{body:body})}
+function checkGoals(events){events.forEach(e=>{let c=e.competitions[0],a=c.competitors[0],b=c.competitors[1];let score=a.score+'-'+b.score,old=oldScores[e.id];let name=a.team.displayName+' vs '+b.team.displayName;if(old&&old!=score&&old!='FT')addNotif('⚽','GOAL scored',name+'  '+score);if(!old&&e.status.type.state=='in')addNotif('🟢','Match Started',name+' is live now • '+score);if(old&&e.status.type.state=='post'&&old!='FT'){addNotif('⏰','Full Time',name+' ended '+score);score='FT'}oldScores[e.id]=score})}
 async function get(u){return (await fetch(u)).json()}
 async function loadAll(){
-try{
-let fmt=x=>x.toISOString().slice(0,10).replaceAll('-','');
-let today=new Date(),later=new Date(Date.now()+60*864e5);
-let range=league.startsWith('caf')?`?dates=${fmt(today)}-${fmt(later)}&limit=50`:'';
-let d=await get(`https://site.api.espn.com/apis/site/v2/sports/soccer/${league}/scoreboard${range}`);
-let events=d.events||[],e=events[0];checkGoals(events);
+try{let fmt=x=>x.toISOString().slice(0,10).replaceAll('-','');let today=new Date(),later=new Date(Date.now()+60*864e5);let range=league.startsWith('caf')?`?dates=${fmt(today)}-${fmt(later)}&limit=50`:'';
+let d=await get(`https://site.api.espn.com/apis/site/v2/sports/soccer/${league}/scoreboard${range}`);let events=d.events||[],e=events[0];checkGoals(events);
 if(e){let c=e.competitions[0],a=c.competitors[0],b=c.competitors[1];
-featured.innerHTML=`<div class="featured" onclick="lineup('${e.id}')">
-<div class="live">● ${d.leagues?.[0]?.name||'FOOTBALL'} • ${e.status.type.detail}</div>
-<div class="scoreRow"><div><img src="${a.team.logo||''}"><br>${a.team.displayName}</div>
-<div class="bigScore">${a.score} - ${b.score}</div>
-<div><img src="${b.team.logo||''}"><br>${b.team.displayName}</div></div>
-<div class="small">${new Date(e.date).toLocaleString()}<br>${c.venue?.fullName||''} • Bonyeza kuona Lineup</div>
-<br><div class="bar"><i></i></div></div>`;
-matches.innerHTML=events.map(x=>{let c=x.competitions[0],a=c.competitors[0],b=c.competitors[1];
-return `<div class="match" onclick="lineup('${x.id}')"><div class="mrow">
-<span>${a.team.abbreviation} <img src="${a.team.logo||''}"></span><span>${a.score} - ${b.score}</span>
-<span><img src="${b.team.logo||''}"> ${b.team.abbreviation}</span>
-<span class="minute">${x.status.displayClock||x.status.type.shortDetail}</span></div>
-<div class="small">${a.team.displayName} vs ${b.team.displayName}<br>${new Date(x.date).toLocaleString()}</div></div>`}).join('');
+featured.innerHTML=`<div class="featured" onclick="lineup('${e.id}')"><div class="live">● ${d.leagues?.[0]?.name||'FOOTBALL'} • ${e.status.type.detail}</div><div class="scoreRow"><div><img src="${a.team.logo||''}"><br>${a.team.displayName}</div><div class="bigScore">${a.score} - ${b.score}</div><div><img src="${b.team.logo||''}"><br>${b.team.displayName}</div></div><div class="small">${new Date(e.date).toLocaleString()}<br>${c.venue?.fullName||''} • Bonyeza kuona Lineup</div><br><div class="bar"><i></i></div></div>`;
+matches.innerHTML=events.map(x=>{let c=x.competitions[0],a=c.competitors[0],b=c.competitors[1];return `<div class="match" onclick="lineup('${x.id}')"><div class="mrow"><span>${a.team.abbreviation} <img src="${a.team.logo||''}"></span><span>${a.score} - ${b.score}</span><span><img src="${b.team.logo||''}"> ${b.team.abbreviation}</span><span class="minute">${x.status.displayClock||x.status.type.shortDetail}</span></div><div class="small">${a.team.displayName} vs ${b.team.displayName}<br>${new Date(x.date).toLocaleString()}</div></div>`}).join('');
 }else{featured.innerHTML='<div class="featured">Hakuna mechi zinazokuja kwenye tournament hii kwa sasa.</div>';matches.innerHTML=''}
 }catch(e){featured.innerHTML='<div class="featured">Hakuna mechi zinazokuja kwenye tournament hii kwa sasa.</div>';matches.innerHTML=''}
-try{let s=await get(`https://site.api.espn.com/apis/v2/sports/soccer/${league}/standings`);
-let rows=s.children?.[0]?.standings?.entries||s.standings?.entries||[];
-standing.innerHTML=rows.length?`<table><tr><th>#</th><th>Team</th><th>P</th><th>W</th><th>D</th><th>L</th><th>GD</th><th>Pts</th></tr>`+
-rows.map((r,i)=>{let v=n=>r.stats.find(x=>x.name==n)?.displayValue??'-';
-return `<tr><td>${i+1}</td><td><b>${r.team.displayName}</b></td><td>${v('gamesPlayed')}</td><td>${v('wins')}</td><td>${v('ties')}</td><td>${v('losses')}</td><td>${v('pointDifferential')}</td><td><b style="color:#22ff88">${v('points')}</b></td></tr>`}).join('')+'</table>':'Standing haipatikani.';
+try{let s=await get(`https://site.api.espn.com/apis/v2/sports/soccer/${league}/standings`);let rows=s.children?.[0]?.standings?.entries||s.standings?.entries||[];
+standing.innerHTML=rows.length?`<table><tr><th>#</th><th>Team</th><th>P</th><th>W</th><th>D</th><th>L</th><th>GD</th><th>Pts</th></tr>`+rows.map((r,i)=>{let v=n=>r.stats.find(x=>x.name==n)?.displayValue??'-';return `<tr><td>${i+1}</td><td><b>${r.team.displayName}</b></td><td>${v('gamesPlayed')}</td><td>${v('wins')}</td><td>${v('ties')}</td><td>${v('losses')}</td><td>${v('pointDifferential')}</td><td><b style="color:#22ff88">${v('points')}</b></td></tr>`}).join('')+'</table>':'Standing haipatikani.';
 }catch(e){standing.innerText='Standing haipatikani.'}
 try{let n=await get(`https://site.api.espn.com/apis/site/v2/sports/soccer/${league}/news`);let arts=n.articles||[];
-news.innerHTML=arts.length?`<div class="story"><img src="${arts[0].images?.[0]?.url||''}">
-<div class="storyText"><h2>${arts[0].headline}</h2><p>${arts[0].description||''}</p></div></div>`+
-arts.slice(1,10).map(a=>`<div class="newsItem"><img src="${a.images?.[0]?.url||''}">
-<div><b>${a.headline}</b><p class="small" style="text-align:left">${a.description||''}</p></div></div>`).join(''):'News haipatikani.';
-}catch(e){news.innerText='News haipatikani.'}
-}
-async function loadPhotos(){document.querySelectorAll('.playerPhoto').forEach(async el=>{
-try{let d=await get('https://www.thesportsdb.com/api/v1/json/3/searchplayers.php?p='+encodeURIComponent(el.dataset.name));
-let p=d.player?.[0],src=p?.strCutout||p?.strThumb||p?.strRender;
-if(src){let img=document.createElement('img');img.src=src;el.replaceWith(img)}}catch(e){}})}
-async function lineup(id){detail.style.display='block';detail.innerHTML='<h2>Match Centre</h2>Inapakia lineup...';
-detail.scrollIntoView({behavior:'smooth'});
-try{let d=await get(`https://site.api.espn.com/apis/site/v2/sports/soccer/${league}/summary?event=${id}`);
-let ev=(d.keyEvents||[]).map(x=>`<div class="match">⚽ <b>${x.clock?.displayValue||''}</b> ${x.text}</div>`).join('');
-detail.innerHTML='<h2>Lineups</h2>'+(((d.rosters||[]).map(r=>{
-let starters=(r.roster||[]).filter(p=>p.starter);if(!starters.length)starters=(r.roster||[]).slice(0,11);
-return `<h3>${r.team.displayName} <span style="color:#22ff88">${r.formation||''}</span></h3>
-<div class="pitch">${starters.length?starters.map(p=>
-`<span class="player"><b class="playerPhoto" data-name="${p.athlete.displayName}">${p.jersey||''}</b>
-${p.athlete.shortName||p.athlete.displayName}<br><em>${p.jersey||''} ${p.position?.abbreviation||''}</em></span>`).join('')
-:'<div class="wait">⏳ Lineup bado haijatoka<br><span class="small">Itatoka dakika 60 kabla ya mechi</span></div>'}</div>
-<h3>Substitutes</h3><p>${(r.roster||[]).filter(p=>!p.starter).map(p=>p.athlete.shortName).join(' • ')||'Bado haijatoka'}</p>`}).join(''))
-||'Lineup bado haijatoka.')+(ev?'<h2>Matukio</h2>'+ev:'');loadPhotos();
+news.innerHTML=arts.length?`<div class="story"><img src="${arts[0].images?.[0]?.url||''}"><div class="storyText"><h2>${arts[0].headline}</h2><p>${arts[0].description||''}</p></div></div>`+arts.slice(1,10).map(a=>`<div class="newsItem"><img src="${a.images?.[0]?.url||''}"><div><b>${a.headline}</b><p class="small" style="text-align:left">${a.description||''}</p></div></div>`).join(''):'News haipatikani.';
+}catch(e){news.innerText='News haipatikani.'}}
+async function loadPhotos(){document.querySelectorAll('.playerPhoto').forEach(async el=>{try{let d=await get('https://www.thesportsdb.com/api/v1/json/3/searchplayers.php?p='+encodeURIComponent(el.dataset.name));let p=d.player?.[0],src=p?.strCutout||p?.strThumb||p?.strRender;if(src){let img=document.createElement('img');img.src=src;el.replaceWith(img)}}catch(e){}})}
+async function lineup(id){detail.style.display='block';detail.innerHTML='<h2>Match Centre</h2>Inapakia lineup...';detail.scrollIntoView({behavior:'smooth'});
+try{let d=await get(`https://site.api.espn.com/apis/site/v2/sports/soccer/${league}/summary?event=${id}`);let ev=(d.keyEvents||[]).map(x=>`<div class="match">⚽ <b>${x.clock?.displayValue||''}</b> ${x.text}</div>`).join('');
+detail.innerHTML='<h2>Lineups</h2>'+(((d.rosters||[]).map(r=>{let starters=(r.roster||[]).filter(p=>p.starter);if(!starters.length)starters=(r.roster||[]).slice(0,11);
+return `<h3>${r.team.displayName} <span style="color:#22ff88">${r.formation||''}</span></h3><div class="pitch">${starters.length?starters.map(p=>`<span class="player"><b class="playerPhoto" data-name="${p.athlete.displayName}">${p.jersey||''}</b>${p.athlete.shortName||p.athlete.displayName}<br><em>${p.jersey||''} ${p.position?.abbreviation||''}</em></span>`).join(''):'<div class="wait">⏳ Lineup bado haijatoka<br><span class="small">Itatoka dakika 60 kabla ya mechi</span></div>'}</div><h3>Substitutes</h3><p>${(r.roster||[]).filter(p=>!p.starter).map(p=>p.athlete.shortName).join(' • ')||'Bado haijatoka'}</p>`}).join(''))||'Lineup bado haijatoka.')+(ev?'<h2>Matukio</h2>'+ev:'');loadPhotos();
 }catch(e){detail.innerHTML='Lineup haipatikani.'}}
 loadAll();setInterval(loadAll,60000);
 </script></body></html>
