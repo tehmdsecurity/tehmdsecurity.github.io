@@ -9,7 +9,7 @@
 .logo{font-size:34px;font-weight:900;letter-spacing:2px}.logo span{color:#22ff88}
 .sub{letter-spacing:5px;font-size:13px;color:#d1d5db}
 .icon{background:#0b1f14;border:1px solid #ffffff22;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:20px}
-.hero{margin-top:18px;border-radius:26px;overflow:hidden;position:relative;min-height:210px;
+.hero{margin-top:18px;border-radius:26px;overflow:hidden;min-height:210px;
 background:linear-gradient(90deg,rgba(0,0,0,.88),rgba(0,0,0,.15)),url('https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=1200') center/cover}
 .heroText{padding:28px 22px}.heroText h1{font-size:34px;margin:6px 0}.heroText span{color:#22ff88}
 .tabs{display:flex;gap:8px;margin:22px 0 14px;overflow:auto;scrollbar-width:none}
@@ -21,8 +21,7 @@ background:linear-gradient(90deg,rgba(0,0,0,.88),rgba(0,0,0,.15)),url('https://i
 .featured{background:linear-gradient(160deg,#065f36,#02120a);border:1px solid #22ff8866;border-radius:26px;padding:21px;box-shadow:0 0 40px #22ff8833}
 .live{color:#22ff88;font-weight:900;font-size:13px}
 .scoreRow{display:flex;justify-content:space-between;align-items:center;text-align:center;margin:20px 0}
-.scoreRow img{width:68px;height:68px;object-fit:contain}
-.bigScore{font-size:54px;font-weight:900}
+.scoreRow img{width:68px;height:68px;object-fit:contain}.bigScore{font-size:54px;font-weight:900}
 .bar{height:5px;background:#ffffff22;border-radius:10px;overflow:hidden}.bar i{display:block;height:100%;width:67%;background:#22ff88}
 h2{margin:26px 0 14px}.small{color:#9ca3af;font-size:13px;text-align:center}
 .match{background:#0a1710;border:1px solid #ffffff14;border-radius:19px;padding:16px;margin:11px 0}
@@ -34,7 +33,7 @@ border:2px solid #ffffff44;border-radius:24px;padding:24px 8px;position:relative
 .pitch:before{content:"";position:absolute;left:0;right:0;top:50%;height:2px;background:#ffffff44}
 .pitch:after{content:"";position:absolute;left:50%;top:50%;width:135px;height:135px;border:2px solid #ffffff44;border-radius:50%;transform:translate(-50%,-50%)}
 .player{position:relative;z-index:2;display:inline-block;width:31%;vertical-align:top;text-align:center;margin:14px 0;font-size:12px;font-weight:bold;text-shadow:0 2px 5px #000}
-.player img,.player b{width:58px;height:58px;border-radius:50%;object-fit:cover;background:#fff;color:#000;
+.player img,.player b{width:62px;height:62px;border-radius:50%;object-fit:cover;object-position:top;background:#fff;color:#000;
 display:grid;place-items:center;margin:auto;border:3px solid #22ff88;box-shadow:0 8px 20px #0009}
 .player em{display:inline-block;background:#22ff88;color:#000;border-radius:8px;padding:2px 7px;font-style:normal;margin-top:4px}
 .wait{position:relative;z-index:2;padding-top:190px;text-align:center;font-weight:bold}
@@ -52,37 +51,28 @@ display:flex;justify-content:space-around;padding:11px 4px;border-top:1px solid 
 .bottom a.active{color:#22ff88}#detail{display:none}
 </style></head><body>
 <div class="wrap">
-<div class="top"><div><div class="logo">TEH MD <span>⌁</span></div><div class="sub">PULSE FOOTBALL</div></div>
-<div class="icon">🔔</div></div>
-
+<div class="top"><div><div class="logo">TEH MD <span>⌁</span></div><div class="sub">PULSE FOOTBALL</div></div><div class="icon">🔔</div></div>
 <div class="hero"><div class="heroText"><div class="live">● LIVE FOOTBALL</div>
-<h1>Every Match.<br><span>Every Moment.</span></h1>
-<p>LiveScore • Lineup • Standing • News</p></div></div>
-
+<h1>Every Match.<br><span>Every Moment.</span></h1><p>LiveScore • Lineup • Standing • News</p></div></div>
 <div class="tabs">
 <button class="active" onclick="show('live',this)">Live</button>
 <button onclick="show('table',this)">Leagues</button>
 <button onclick="show('highlights',this)">Highlights</button>
 <button onclick="show('news',this)">News</button></div>
-
 <div class="leagues" id="leagues"></div>
-
 <div id="tab-live" class="tab active"><div id="featured">Inapakia...</div>
 <h2>Live Now</h2><div id="matches"></div><div id="detail"></div></div>
-
 <div id="tab-table" class="tab"><h2>🏆 Standing</h2><div id="standing">Inapakia...</div></div>
 <div id="tab-highlights" class="tab"><h2>🎬 Highlights</h2>
 <iframe src="https://www.scorebat.com/embed/livescore/" allowfullscreen></iframe></div>
 <div id="tab-news" class="tab"><h2>Top Stories</h2><div id="news">Inapakia...</div></div>
 </div>
-
 <nav class="bottom">
 <a class="active" href="#" onclick="show('live',null,event)"><b>⌂</b>Home</a>
 <a href="#" onclick="show('live',null,event)"><b>🏆</b>Matches</a>
 <a href="#" onclick="show('table',null,event)"><b>◎</b>Leagues</a>
 <a href="#" onclick="show('news',null,event)"><b>▤</b>News</a>
 <a href="index.html"><b>💀</b>Profile</a></nav>
-
 <script>
 const leagues=[['eng.1','Premier League'],['esp.1','La Liga'],['ita.1','Serie A'],['ger.1','Bundesliga'],['fra.1','Ligue 1'],['uefa.champions','Champions League'],['tan.1','Tanzania'],['ned.1','Eredivisie'],['por.1','Portugal']];
 let league='eng.1';
@@ -132,7 +122,7 @@ let starters=(r.roster||[]).filter(p=>p.starter);
 if(!starters.length)starters=(r.roster||[]).slice(0,11);
 return `<h3>${r.team.displayName} <span style="color:#22ff88">${r.formation||''}</span></h3>
 <div class="pitch">${starters.length?starters.map(p=>{
-let photo=p.athlete.headshot?.href||'';
+let photo=p.athlete.headshot?.href||(p.athlete.id?`https://a.espncdn.com/i/headshots/soccer/players/full/${p.athlete.id}.png`:'');
 return `<span class="player">${photo?`<img src="${photo}" onerror="this.outerHTML='<b>${p.jersey||''}</b>'">`:`<b>${p.jersey||''}</b>`}
 ${p.athlete.shortName||p.athlete.displayName}<br><em>${p.jersey||''} ${p.position?.abbreviation||''}</em></span>`}).join('')
 :'<div class="wait">⏳ Lineup bado haijatoka<br><span class="small">Itatoka dakika 60 kabla ya mechi</span></div>'}</div>
