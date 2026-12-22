@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="sw"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kizzy Foggy AI</title>
+<style>
+body{margin:0;font-family:sans-serif;background:#0b141a;color:#fff;display:flex;flex-direction:column;height:100dvh}
+header{padding:16px;background:#111b21;font-weight:bold;font-size:20px}
+#chat{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:85%;padding:10px 14px;border-radius:14px;white-space:pre-wrap;line-height:1.45}
+.me{align-self:flex-end;background:#005c4b}.ai{align-self:flex-start;background:#202c33}
+form{display:flex;gap:8px;padding:12px;background:#111b21}
+input{flex:1;padding:13px;border:0;border-radius:24px;font-size:16px}
+button{padding:0 20px;border:0;border-radius:24px;background:#00a884;color:#fff;font-size:16px}
+</style></head><body>
+<header>🤖 Kizzy Foggy AI</header>
+<div id="chat"><div class="msg ai">Habari! Mimi ni Kizzy Foggy AI. Niulize chochote 😊</div></div>
+<form id="f"><input id="i" placeholder="Andika ujumbe..." autocomplete="off"><button>Tuma</button></form>
+<script>
+const chat=document.getElementById('chat'),input=document.getElementById('i');
+let history=[{role:'system',content:'Wewe ni Kizzy Foggy AI, msaidizi rafiki kutoka Tanzania. Jibu kwa lugha ya mtumiaji, hasa Kiswahili rahisi. Unaweza kupiga story na kujibu maswali yoyote.'}];
+function add(t,c){const d=document.createElement('div');d.className='msg '+c;d.textContent=t;chat.appendChild(d);chat.scrollTop=chat.scrollHeight;return d}
+document.getElementById('f').onsubmit=async e=>{
+e.preventDefault();const t=input.value.trim();if(!t)return;
+input.value='';add(t,'me');history.push({role:'user',content:t});
+const wait=add('Inafikiria... subiri kidogo','ai');
+try{
+const r=await fetch('https://text.pollinations.ai/openai',{
+method:'POST',headers:{'Content-Type':'application/json'},
+body:JSON.stringify({model:'openai-fast',messages:history.slice(-12)})
+});
+const data=await r.json();
+const text=data.choices[0].message.content;
+wait.textContent=text;history.push({role:'assistant',content:text});
+}catch(err){wait.textContent='Samahani, imekwama. Subiri sekunde 30 ujaribu tena.'}
+chat.scrollTop=chat.scrollHeight;
+};
+</script></body></html>
