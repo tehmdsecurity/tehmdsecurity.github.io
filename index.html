@@ -1,150 +1,156 @@
 <!DOCTYPE html>
-<html lang="en"><head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TEH MD | Dark Hacker</title>
+<html lang="sw"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KIZZY FOGGY AI — AI Assistant</title>
+<script src="https://js.puter.com/v2/"></script>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#000;color:#fff;overflow-x:hidden}
-body:before{content:"";position:fixed;inset:0;background:repeating-linear-gradient(0deg,#0000 0 2px,#00ff8808 3px);pointer-events:none;z-index:20}
-#matrix{position:fixed;inset:0;z-index:-1;opacity:.5}
-header{position:sticky;top:0;background:#000e;padding:14px 18px;display:flex;justify-content:space-between;border-bottom:1px solid #00ff88;z-index:9}
-.logo{font-weight:900}.logo span{color:#00ff88;text-shadow:0 0 12px #00ff88}
-.hero{text-align:center;padding:42px 18px;background:radial-gradient(circle,#052e16aa,#000 65%)}
-.profile{width:175px;height:175px;border-radius:50%;object-fit:cover;border:3px solid #00ff88;box-shadow:0 0 50px #00ff88}
-h1{font-size:40px;margin:15px 0 4px}h1 span{color:#00ff88;text-shadow:3px 0 #f0f,-3px 0 #0ff}
-h2{color:#00ff88;text-align:center;text-shadow:0 0 15px #00ff88}
-.tag{color:#a7f3d0;font-size:18px}.sub{color:#d1d5db;line-height:1.6}
-.terminal{max-width:650px;margin:24px auto;background:#000;border:1px solid #00ff88;border-radius:12px;padding:18px;text-align:left;font-family:monospace;color:#00ff88;min-height:110px}
-.btn{display:inline-block;margin:7px;padding:13px 22px;border-radius:30px;background:#00ff88;color:#000;text-decoration:none;font-weight:900;border:0;cursor:pointer}
-.btn.dark{background:#000;color:#00ff88;border:1px solid #00ff88}.btn.fb{background:#1877f2;color:#fff}
-section{padding:32px 18px;max-width:1000px;margin:auto}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
-.card{background:#020617e6;border:1px solid #065f46;border-radius:16px;padding:22px}
-.card h3{color:#00ff88}.card p{color:#d1d5db;line-height:1.6}
-.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;text-align:center}
-.stat{background:#022c22e6;border:1px solid #00ff88;border-radius:16px;padding:22px}.stat b{font-size:29px;color:#00ff88;display:block}
-input,textarea{width:100%;padding:13px;margin:7px 0;border-radius:10px;border:1px solid #065f46;background:#000;color:#fff}
-.post{background:#020617f2;padding:18px;border-radius:16px;margin:14px 0;border:1px solid #065f46;border-left:5px solid #00ff88;white-space:pre-wrap}
-.post img,.post video,.post iframe{width:100%;border-radius:12px;margin:10px 0}
-.post iframe{height:230px;border:0}
-.hidden{display:none}footer{text-align:center;padding:28px;color:#9ca3af}
+*{box-sizing:border-box;font-family:Arial,sans-serif}body{margin:0;background:linear-gradient(180deg,#020617,#07142e 55%,#020617);color:#fff}
+nav{display:flex;justify-content:space-between;align-items:center;padding:14px 5%;background:#020617ee;position:sticky;top:0;z-index:9;border-bottom:1px solid #1e3a5f}
+.logo{display:flex;gap:10px;align-items:center;font-weight:bold;font-size:20px}
+.mark{width:46px;height:46px;border-radius:12px;object-fit:cover;box-shadow:0 0 25px #0066ff88}
+.logo span{color:#00b4ff}.links a{margin:0 12px;color:#dbeafe;text-decoration:none;font-size:14px}
+.btn{background:linear-gradient(135deg,#0099ff,#0057ff);color:#fff;border:0;padding:13px 20px;border-radius:10px;font-weight:bold;cursor:pointer;box-shadow:0 8px 25px #0066ff55}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:35px;padding:45px 5%;align-items:center;max-width:1250px;margin:auto}
+.biglogo{width:210px;height:210px;object-fit:cover;border-radius:28px;box-shadow:0 0 55px #7c4dff88;margin-bottom:20px}
+.badge{display:inline-block;background:#0b1e3d;border:1px solid #1d4e89;padding:8px 14px;border-radius:25px;color:#38bdf8;font-size:13px}
+h1{font-size:64px;margin:18px 0}h1 span{color:#00b4ff;text-shadow:0 0 30px #0099ff}
+.hero p{font-size:18px;line-height:1.6;color:#b6c7e2}
+.white{background:#0b1e3d;color:#fff;border:1px solid #1d4e89;margin-left:10px}
+.stars{margin-top:25px;color:#b6c7e2;line-height:1.7}.stars b{color:#ffb300}
+.chat{background:#07142e;border:1px solid #1d4e89;border-radius:24px;box-shadow:0 25px 60px #000c,0 0 40px #0066ff33;padding:20px}
+.chat.full{position:fixed;inset:0;z-index:99;border-radius:0;border:0;display:flex;flex-direction:column}
+.chat.full #chat{flex:1;height:auto}
+#expand{margin-left:auto;width:42px;height:42px;border-radius:50%;border:1px solid #1d4e89;background:#0b1e3d;color:#fff;font-size:20px;cursor:pointer}
+.chathead{display:flex;gap:12px;align-items:center;border-bottom:1px solid #1e3a5f;padding-bottom:14px}
+.dot{width:9px;height:9px;background:#00e676;border-radius:50%;display:inline-block;box-shadow:0 0 10px #00e676}
+#chat{height:330px;overflow:auto;padding:16px 4px}
+.me,.ai{max-width:85%;padding:13px 16px;border-radius:18px;margin:10px 0;white-space:pre-wrap;line-height:1.55}
+.me{background:linear-gradient(135deg,#0099ff,#0057ff);margin-left:auto;border-bottom-right-radius:5px}
+.ai{background:#0b1e3d;border:1px solid #1e3a5f;border-bottom-left-radius:5px}
+.me img,.ai img{max-width:100%;border-radius:14px;display:block}
+.ai a{color:#38bdf8;font-weight:bold}
+#preview{display:none;align-items:center;gap:10px;padding:8px 4px}
+#preview img{width:55px;height:55px;object-fit:cover;border-radius:12px;border:2px solid #0099ff}
+#preview button{background:#3b1220;color:#ff8fa3;border:0;border-radius:50%;width:30px;height:30px;cursor:pointer}
+.bar{display:flex;gap:8px;border:1px solid #1d4e89;background:#020617;border-radius:30px;padding:6px}
+input[type=text]{flex:1;border:0;outline:none;padding:10px 8px;font-size:16px;min-width:0;background:transparent;color:#fff}
+.round{width:46px;height:46px;flex:none;border-radius:50%;border:0;background:#0b1e3d;color:#fff;font-size:19px;cursor:pointer}
+#send{background:linear-gradient(135deg,#0099ff,#0057ff)}
+.section{padding:45px 5%;max-width:1250px;margin:auto;text-align:center}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:28px;text-align:left}
+.card{background:#07142e;border:1px solid #1e3a5f;border-radius:18px;padding:24px}
+.icon{font-size:32px}.card p{color:#a9bedd;line-height:1.55}
+.cta{margin:25px 5% 50px;background:linear-gradient(135deg,#001b4d,#0057ff);border:1px solid #0099ff66;border-radius:22px;padding:34px;display:flex;justify-content:space-between;align-items:center}
+.cta .btn{background:#fff;color:#0057ff}
+footer{text-align:center;padding:25px;color:#8fb3dd}
+.social{display:inline-block;color:#fff;padding:13px 22px;border-radius:30px;text-decoration:none;font-weight:bold;margin:6px}
+@media(max-width:800px){.links{display:none}.hero{grid-template-columns:1fr;padding-top:30px}h1{font-size:46px}.cards{grid-template-columns:1fr}.cta{flex-direction:column;gap:18px;text-align:center}}
 </style></head><body>
-<canvas id="matrix"></canvas>
-<header><div class="logo">💀 TEH MD <span>DARK HACKER</span></div><div style="color:#00ff88">● ONLINE</div></header>
 
-<div class="hero">
-<img class="profile" src="IMG-20261221-WA6085.jpg">
-<h1>KIZZY <span>FOGGY</span></h1>
-<p class="tag">💀 TEH MD GLOBAL SECURITY 💀</p>
-<p><b>5.6K Followers</b> • Tabora, Tanzania 🇹🇿</p>
-<p class="sub">Think Like an Attacker. Defend Like a Pro.<br>Ethical Hacking | Cyber Security | Dark Hacker</p>
-<div class="terminal" id="term"></div>
-<a class="btn" href="https://whatsapp.com/channel/0029VbExLK0Fsn0bEGY5Xk1P">💬 WhatsApp Channel</a>
-<a class="btn fb" href="https://www.facebook.com/profile.php?id=61575168694911">📘 Facebook Page</a><br>
-<a class="btn dark" href="#posts">Explore Posts</a>
-<a class="btn dark" href="#services">Our Services</a>
-<a class="btn dark" href="#join">Jiunge na Wafuasi</a>
-</div>
+<nav><div class="logo"><img class="mark" src="IMG-20261222-WA4012.jpg">KIZZY FOGGY <span>AI</span></div>
+<div class="links"><a href="#">Home</a><a href="#features">Features</a><a href="#">Solutions</a><a href="#">Pricing</a><a href="#">About</a></div>
+<button class="btn" onclick="document.getElementById('msg').focus()">Get Started Free →</button></nav>
 
-<section id="services"><h2>⚔️ OUR SERVICES</h2><div class="grid">
-<div class="card"><h3>🎯 Penetration Testing</h3><p>We simulate real attacks to find weaknesses before criminals do.</p></div>
-<div class="card"><h3>🔍 Vulnerability Assessment</h3><p>Full scanning and reporting of security holes in your systems.</p></div>
-<div class="card"><h3>☁️ Cloud Security</h3><p>Protect your cloud accounts, servers and online data.</p></div>
-<div class="card"><h3>🛡️ Security Awareness</h3><p>Empowering people with knowledge to stay safe online.</p></div>
+<section class="hero">
+<div><img class="biglogo" src="IMG-20261222-WA4012.jpg"><br>
+<span class="badge">✦ Powered by KIZZY FOGGY</span>
+<h1><span>AI</span> Assistant</h1>
+<p>Your intelligent partner for work, learning and creativity. Chat, upload a photo and edit it with AI — in seconds.</p>
+<button class="btn" onclick="document.getElementById('msg').focus()">Try AI Assistant — It's Free →</button>
+<button class="btn white">▶ Watch Demo</button>
+<div class="stars"><b>★★★★★</b> <strong>4.9/5</strong> from 2,400+ users<br>✓ No credit card required &nbsp; ✓ Free to start &nbsp; ✓ Secure &amp; Private</div></div>
+
+<div class="chat" id="chatbox">
+<div class="chathead"><img class="mark" src="IMG-20261222-WA4012.jpg"><div><strong>KIZZY FOGGY AI</strong> <span class="dot"></span><br><small>Online — replies instantly</small></div><button id="expand" title="Kuza chat">⛶</button></div>
+<div id="chat"><div class="ai">Habari! Mimi ni KIZZY FOGGY AI 😊 Niulize chochote, au bonyeza 📷 upload picha uniambie nii-edit vipi.</div></div>
+<div id="preview"><img id="previmg"><small>Picha imechaguliwa, andika unataka ibadilishwe vipi</small><button id="clearimg">✕</button></div>
+<div class="bar">
+<button class="round" id="upload" title="Upload picha">📷</button>
+<input type="file" id="file" accept="image/*" hidden>
+<input type="text" id="msg" placeholder="Ask anything...">
+<button class="round" id="mic">🎤</button><button class="round" id="send">➤</button></div>
 </div></section>
 
-<section><h2>📊 OUR IMPACT</h2><div class="stats" id="stats"></div></section>
-<section id="posts"><h2>📰 POSTS NA NOTES</h2><div id="postList"></div></section>
-
-<section id="join"><h2>👥 JIUNGE NA WAFUASI</h2>
-<input id="fanName" placeholder="Jina lako"><input id="fanContact" placeholder="WhatsApp / Email">
-<button class="btn" onclick="joinFan()">Jiunge</button><p id="fanMsg"></p></section>
-
-<section><h2>🔐 ADMIN PANEL</h2>
-<div id="loginBox">
-<input id="user" placeholder="Username" autocomplete="off">
-<input id="pass" type="password" placeholder="Password" autocomplete="off">
-<button class="btn" onclick="login()">Login</button><p id="loginMsg"></p></div>
-
-<div id="adminBox" class="hidden">
-<h3>➕ Weka / Edit Post</h3>
-<input id="postTitle" placeholder="Title ya post">
-<textarea id="postBody" placeholder="Andika post hapa"></textarea>
-<label>🖼️ Chagua picha / video kwenye simu:</label>
-<input id="postFile" type="file" accept="image/*,video/*">
-<label>🔗 Au weka link ya picha / video / YouTube:</label>
-<input id="postMedia" placeholder="https://...">
-<div id="preview"></div>
-<button class="btn" onclick="savePost()">🚀 Post Sasa</button>
-<h3>📊 Edit Stats</h3><div id="statEdit"></div>
-<button class="btn" onclick="saveStats()">Save Stats</button>
-<h3>👥 Wafuasi</h3><div id="fanList"></div>
-<button class="btn dark" onclick="location.reload()">Logout</button>
+<section class="section" id="features"><span class="badge">WHY KIZZY FOGGY AI</span>
+<h2 style="font-size:38px">Everything you need, powered by AI</h2>
+<p style="color:#a9bedd">Powerful features designed to help you work faster, think smarter and achieve more.</p>
+<div class="cards">
+<div class="card"><div class="icon">💬</div><h3>Smart Conversations</h3><p>Chat naturally in English or Swahili and get accurate, helpful answers anytime, anywhere.</p></div>
+<div class="card"><div class="icon">🖼️</div><h3>Photo Editing</h3><p>Upload your photo and tell AI how to edit it. Change background, clothes, style and more.</p></div>
+<div class="card"><div class="icon">✍️</div><h3>Content Creation</h3><p>Write emails, reports, blogs, proposals and more, perfectly tailored to your tone.</p></div>
+<div class="card"><div class="icon">🛡️</div><h3>Secure &amp; Private</h3><p>Your conversations stay private and confidential.</p></div>
 </div></section>
 
-<footer>© 2026 TEH MD Global Security<br>Kizzy Foggy • Dark Hacker 💀</footer>
+<div class="cta"><div><h2>Ready to experience the future of AI?</h2><p>Join thousands already using KIZZY FOGGY AI to work smarter.</p></div>
+<button class="btn" onclick="window.scrollTo({top:0,behavior:'smooth'})">Start Free Now →</button></div>
+
+<footer>
+<h3 style="color:#fff">Follow Us On</h3>
+<p>
+<a class="social" style="background:#1877f2" href="https://www.facebook.com/profile.php?id=61575168694911" target="_blank">f Facebook</a>
+<a class="social" style="background:#25d366" href="https://whatsapp.com/channel/0029VbExLK0Fsn0bEGY5Xk1P" target="_blank">💬 WhatsApp Channel</a>
+</p>
+✨ Powered by <strong>KIZZY FOGGY</strong>
+</footer>
 
 <script>
-let c=document.getElementById('matrix'),x=c.getContext('2d');
-function rs(){c.width=innerWidth;c.height=innerHeight}rs();onresize=rs;
-let cols=Array(90).fill(1);
-setInterval(()=>{x.fillStyle='rgba(0,0,0,.07)';x.fillRect(0,0,c.width,c.height);
-x.fillStyle='#00ff88';x.font='15px monospace';
-cols.forEach((y,i)=>{x.fillText('01TEHMD$#@'[Math.floor(Math.random()*10)],i*17,y*17);
-cols[i]=y*17>c.height&&Math.random()>.98?0:y+1})},45);
-
-let lines=['> whoami','kizzy_foggy [DARK HACKER]','> status','SYSTEM ONLINE','> mission','Think Like an Attacker. Defend Like a Pro.'];
-let li=0,ci=0,txt='';
-(function type(){if(li>=lines.length)return;
-if(ci<lines[li].length){txt+=lines[li][ci++];term.innerHTML=txt.replaceAll('\n','<br>')+'█';setTimeout(type,40)}
-else{txt+='\n';li++;ci=0;setTimeout(type,320)}})();
-
-let defaultPosts=[{t:'💀 KARIBU TEH MD GLOBAL SECURITY',b:'Karibu rasmi kwenye TEH MD GLOBAL SECURITY.\n\nMimi ni Kizzy Foggy. Hapa utajifunza Ethical Hacking, Cyber Security na jinsi ya kulinda account zako, simu yako na biashara yako mtandaoni.\n\nThink Like an Attacker. Defend Like a Pro.\n\n#TEHMD #CyberSecurity #KizzyFoggy',m:'IMG-20261221-WA6085.jpg',mt:'image',d:'TEH MD'}];
-let posts=JSON.parse(localStorage.posts||'null')||defaultPosts;
-let fans=JSON.parse(localStorage.fans||'[]');
-let stats=JSON.parse(localStorage.stats||'["40+|Countries","500+|Clients Worldwide","10K+|Tests Delivered","99.8%|Client Retention"]');
-let editIndex=-1,fileData='',fileType='',isAdmin=false;
-function adminOnly(){if(!isAdmin){alert('⛔ Huna ruhusa. Admin tu.');return false}return true}
-
-postFile.onchange=e=>{let f=e.target.files[0];if(!f)return;
-if(f.size>2500000){alert('File ni kubwa sana. Tumia picha ndogo au link ya video.');return}
-let r=new FileReader();r.onload=()=>{fileData=r.result;fileType=f.type.startsWith('video')?'video':'image';
-preview.innerHTML=fileType=='video'?`<video src="${fileData}" controls style="width:100%"></video>`:`<img src="${fileData}" style="width:100%;border-radius:12px">`};
-r.readAsDataURL(f);};
-
-function mediaHTML(p){if(!p.m)return'';
-if(p.mt=='video')return `<video src="${p.m}" controls></video>`;
-if(p.mt=='image')return `<img src="${p.m}">`;
-if(p.m.includes('youtube.com/watch'))return `<iframe src="https://www.youtube.com/embed/${p.m.split('v=')[1].split('&')[0]}" allowfullscreen></iframe>`;
-if(p.m.includes('youtu.be/'))return `<iframe src="https://www.youtube.com/embed/${p.m.split('youtu.be/')[1].split('?')[0]}" allowfullscreen></iframe>`;
-if(p.m.match(/\.(mp4|webm)$/i))return `<video src="${p.m}" controls></video>`;
-return `<img src="${p.m}">`;}
-
-function render(){
-postList.innerHTML=posts.length?posts.map((p,i)=>`<div class="post"><h3>${p.t}</h3>${mediaHTML(p)}<p>${p.b}</p><small>${p.d}</small>${isAdmin?`<br><button class="btn dark" onclick="editPost(${i})">✏️ Edit</button><button class="btn dark" onclick="delPost(${i})">🗑️ Delete</button>`:''}</div>`).join(''):'<p style="text-align:center">Bado hakuna post.</p>';
-document.getElementById('stats').innerHTML=stats.map(s=>{let a=s.split('|');return `<div class="stat"><b>${a[0]}</b>${a[1]}</div>`}).join('');
-statEdit.innerHTML=stats.map((s,i)=>`<input id="st${i}" value="${s}">`).join('');
-fanList.innerHTML=fans.length?fans.map((f,i)=>`<div class="post"><b>${f.n}</b><br>${f.c}${isAdmin?`<br><button class="btn dark" onclick="editFan(${i})">Edit</button><button class="btn dark" onclick="delFan(${i})">Delete</button>`:''}</div>`).join(''):'Bado hakuna mfuasi.';
-try{localStorage.posts=JSON.stringify(posts)}catch(e){alert('Picha/video ni kubwa, haijahifadhiwa. Tumia link.')}
-localStorage.fans=JSON.stringify(fans);localStorage.stats=JSON.stringify(stats);}
-
-function login(){
-if(localStorage.locked=='1'){loginMsg.textContent='⛔ Account imefungwa. Umekosea mara 3.';return}
-if(user.value.trim().toLowerCase()=='kizzy foggy'&&pass.value=='6666'){
-isAdmin=true;loginBox.classList.add('hidden');adminBox.classList.remove('hidden');localStorage.tries=0;render();alert('Karibu Admin 💀');}
-else{let t=+(localStorage.tries||0)+1;localStorage.tries=t;
-loginMsg.textContent=t>=3?(localStorage.locked='1','⛔ Account imefungwa. Umekosea mara 3.'):'❌ Umekosea. Imebaki mara '+(3-t);
-pass.value='';}}
-
-function savePost(){if(!adminOnly())return;if(!postTitle.value)return alert('Weka title');
-let p={t:postTitle.value,b:postBody.value,m:fileData||postMedia.value.trim(),mt:fileData?fileType:'link',d:new Date().toLocaleString()};
-editIndex>=0?posts[editIndex]=p:posts.unshift(p);
-editIndex=-1;postTitle.value=postBody.value=postMedia.value='';postFile.value='';fileData='';preview.innerHTML='';
-render();alert('Post imewekwa ✅');location.hash='posts';}
-function editPost(i){if(!adminOnly())return;editIndex=i;postTitle.value=posts[i].t;postBody.value=posts[i].b;postMedia.value=posts[i].mt=='link'?posts[i].m:'';document.querySelector('#adminBox').scrollIntoView();alert('Edit kisha bonyeza Post Sasa')}
-function delPost(i){if(!adminOnly())return;if(confirm('Futa post hii?')){posts.splice(i,1);render()}}
-function saveStats(){if(!adminOnly())return;stats=stats.map((s,i)=>document.getElementById('st'+i).value);render();alert('Stats zimebadilika ✅')}
-function joinFan(){if(!fanName.value)return;fans.push({n:fanName.value,c:fanContact.value});fanName.value=fanContact.value='';render();fanMsg.textContent='✅ Umejiunga, karibu TEH MD!'}
-function editFan(i){if(!adminOnly())return;let n=prompt('Jina',fans[i].n),cc=prompt('Contact',fans[i].c);if(n){fans[i]={n,c:cc};render()}}
-function delFan(i){if(!adminOnly())return;if(confirm('Futa mfuasi huyu?')){fans.splice(i,1);render()}}
-render();
+const chat=document.getElementById('chat'),msg=document.getElementById('msg'),
+file=document.getElementById('file'),preview=document.getElementById('preview'),
+previmg=document.getElementById('previmg'),chatbox=document.getElementById('chatbox'),
+expand=document.getElementById('expand');
+let selectedFile=null;
+expand.onclick=()=>{
+ chatbox.classList.toggle('full');
+ expand.textContent=chatbox.classList.contains('full')?'✕':'⛶';
+ document.body.style.overflow=chatbox.classList.contains('full')?'hidden':'';
+ chat.scrollTop=chat.scrollHeight;
+};
+document.getElementById('upload').onclick=()=>file.click();
+file.onchange=()=>{
+ selectedFile=file.files[0]||null;
+ if(selectedFile){previmg.src=URL.createObjectURL(selectedFile);preview.style.display='flex';msg.placeholder='I-edit vipi? Mfano: badili background iwe beach';msg.focus();}
+};
+document.getElementById('clearimg').onclick=()=>{
+ selectedFile=null;file.value='';preview.style.display='none';msg.placeholder='Ask anything...';
+};
+function bubble(cls){const d=document.createElement('div');d.className=cls;chat.appendChild(d);chat.scrollTop=chat.scrollHeight;return d;}
+async function send(){
+ const m=msg.value.trim();
+ if(!m&&!selectedFile)return;
+ msg.value='';
+ if(selectedFile){
+  const imgFile=selectedFile;
+  const me=bubble('me');
+  const im=document.createElement('img');im.src=URL.createObjectURL(imgFile);me.appendChild(im);
+  me.appendChild(document.createTextNode(m||'I-edit picha hii'));
+  document.getElementById('clearimg').click();
+  const ai=bubble('ai');ai.textContent='Na-edit picha yako, subiri kidogo... 🎨';
+  try{
+   const result=await puter.ai.txt2img(
+    (m||'Make this photo look professional and beautiful')+'. Keep the same person and face recognizable. High quality, realistic.',
+    {input_images:[imgFile]});
+   ai.textContent='';
+   const out=document.createElement('img');out.src=result.src||result.toString();ai.appendChild(out);
+   const a=document.createElement('a');a.href=out.src;a.download='kizzy-foggy-ai.jpg';a.textContent='⬇ Download picha';ai.appendChild(a);
+  }catch(e){ai.textContent='Error: '+(e.message||e);}
+  chat.scrollTop=chat.scrollHeight;return;
+ }
+ bubble('me').textContent=m;
+ const ai=bubble('ai');ai.textContent='...';
+ try{
+  const stream=await puter.ai.chat('Wewe ni KIZZY FOGGY AI, rafiki wa kidijitali. Jibu kwa lugha aliyotumia mtumiaji, kirafiki, emoji kidogo, kwa ufupi. Mwisho uliza swali dogo. Sasa jibu: '+m,{model:'gpt-4o-mini',stream:true});
+  ai.textContent='';
+  for await(const part of stream){ai.textContent+=part?.text||'';chat.scrollTop=chat.scrollHeight;}
+  if(!ai.textContent)ai.textContent='Samahani, jaribu tena 😅';
+ }catch(e){ai.textContent='Error: '+(e.message||e);}
+ chat.scrollTop=chat.scrollHeight;
+}
+document.getElementById('send').onclick=send;
+msg.onkeydown=e=>{if(e.key==='Enter')send();};
+document.getElementById('mic').onclick=()=>{
+ const R=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!R)return alert('Tumia Chrome kwa mic');
+ const rec=new R();rec.lang='sw-TZ';rec.start();
+ rec.onresult=e=>{msg.value=e.results[0][0].transcript;send();};
+};
 </script></body></html>
