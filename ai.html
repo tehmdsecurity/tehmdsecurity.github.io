@@ -17,21 +17,23 @@ button{padding:0 20px;border:0;border-radius:24px;background:#00a884;color:#fff;
 <form id="f"><input id="i" placeholder="Andika ujumbe..." autocomplete="off"><button>Tuma</button></form>
 <script>
 const chat=document.getElementById('chat'),input=document.getElementById('i');
-let history=[{role:'system',content:'Wewe ni Kizzy Foggy AI, msaidizi rafiki kutoka Tanzania. Jibu kwa lugha ya mtumiaji, hasa Kiswahili rahisi. Unaweza kupiga story na kujibu maswali yoyote.'}];
+let story='';
 function add(t,c){const d=document.createElement('div');d.className='msg '+c;d.textContent=t;chat.appendChild(d);chat.scrollTop=chat.scrollHeight;return d}
 document.getElementById('f').onsubmit=async e=>{
 e.preventDefault();const t=input.value.trim();if(!t)return;
-input.value='';add(t,'me');history.push({role:'user',content:t});
+input.value='';add(t,'me');
 const wait=add('Inafikiria... subiri kidogo','ai');
+const prompt=story+'Mtumiaji: '+t+'\nKizzy Foggy AI:';
+const system='Wewe ni Kizzy Foggy AI, msaidizi rafiki kutoka Tanzania. Jibu kwa Kiswahili rahisi au lugha ya mtumiaji. Jibu swali la mwisho tu, usirudie mazungumzo.';
 try{
-const r=await fetch('https://text.pollinations.ai/openai',{
-method:'POST',headers:{'Content-Type':'application/json'},
-body:JSON.stringify({model:'openai-fast',messages:history.slice(-12)})
-});
-const data=await r.json();
-const text=data.choices[0].message.content;
-wait.textContent=text;history.push({role:'assistant',content:text});
-}catch(err){wait.textContent='Samahani, imekwama. Subiri sekunde 30 ujaribu tena.'}
+const url='https://text.pollinations.ai/'+encodeURIComponent(prompt)+'?system='+encodeURIComponent(system);
+const r=await fetch(url);
+if(!r.ok)throw new Error(r.status);
+const text=(await r.text()).trim();
+wait.textContent=text;
+story=prompt+' '+text+'\n';
+if(story.length>3000)story=story.slice(-3000);
+}catch(err){wait.textContent='Samahani, imekwama ('+err.message+'). Subiri sekunde 45 ujaribu tena.'}
 chat.scrollTop=chat.scrollHeight;
 };
 </script></body></html>
