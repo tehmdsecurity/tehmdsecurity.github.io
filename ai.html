@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html><head><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>KIZZY FOGGY AI</title>
+<script src="https://js.puter.com/v2/"></script>
 <style>
 *{box-sizing:border-box}body{font-family:sans-serif;background:#0d0a1a;color:#fff;margin:0;height:100vh;display:flex;flex-direction:column}
 header{text-align:center;padding:25px 15px 10px}
@@ -19,27 +20,22 @@ button{width:52px;height:52px;border-radius:50%;border:0;font-size:20px;backgrou
 <div id="chat"></div>
 <div class="bar"><input id="msg" placeholder="Andika ujumbe wako hapa..."><button id="mic">🎤</button><button id="btn">➤</button></div>
 <script>
-let key=localStorage.getItem('kizzykey');
-if(!key){key=prompt('Weka Gemini API key yako');if(key)localStorage.setItem('kizzykey',key);}
 const chat=document.getElementById('chat'),msg=document.getElementById('msg');
 async function send(){
  const m=msg.value.trim();if(!m)return;msg.value='';
  chat.innerHTML+=`<div class="me">${m}</div><div class="ai" id="load">Inafikiria...</div>`;
  chat.scrollTop=chat.scrollHeight;
  try{
-  const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key='+key,{
-  method:'POST',headers:{'Content-Type':'application/json'},
-  body:JSON.stringify({contents:[{parts:[{text:'Wewe ni KIZZY FOGGY AI, rafiki wa kidijitali. Jibu kwa Kiswahili cha mtaani, kirafiki, emoji kidogo, usiwe rasmi. Mwisho uliza swali dogo la kuendeleza mazungumzo. Mfano: Mambo! Poa kabisa, niko hapa 😊 Wewe je, unaendeleaje? Sasa jibu: '+m}]}]})});
-  const d=await r.json();
-  document.getElementById('load').textContent=d.candidates?.[0]?.content?.parts?.[0]?.text||('Error: '+(d.error?.message||'Jaribu tena'));
- }catch(e){document.getElementById('load').textContent='Error: '+e.message;}
+  const r=await puter.ai.chat('Wewe ni KIZZY FOGGY AI, rafiki wa kidijitali. Jibu kwa Kiswahili cha mtaani, kirafiki, emoji kidogo, usiwe rasmi. Mwisho uliza swali dogo la kuendeleza mazungumzo. Mfano: Mambo! Poa kabisa, niko hapa 😊 Wewe je, unaendeleaje? Sasa jibu: '+m);
+  document.getElementById('load').textContent=r?.message?.content||r?.text||r.toString();
+ }catch(e){document.getElementById('load').textContent='Error: '+(e.message||e);}
  chat.scrollTop=chat.scrollHeight;
 }
 document.getElementById('btn').onclick=send;
 msg.onkeydown=e=>{if(e.key==='Enter')send();};
 document.getElementById('mic').onclick=()=>{
  const R=window.SpeechRecognition||window.webkitSpeechRecognition;
- if(!R)return alert('Mic haikubaliki kwenye browser hii, tumia Chrome');
+ if(!R)return alert('Tumia Chrome kwa mic');
  const rec=new R();rec.lang='sw-TZ';rec.start();
  rec.onresult=e=>{msg.value=e.results[0][0].transcript;send();};
 };
