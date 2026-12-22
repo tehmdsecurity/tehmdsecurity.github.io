@@ -1,39 +1,22 @@
 <!DOCTYPE html>
-<html lang="sw"><head><meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Kizzy Foggy AI</title>
-<style>
-body{margin:0;font-family:sans-serif;background:#0b141a;color:#fff;display:flex;flex-direction:column;height:100dvh}
-header{padding:16px;background:#111b21;font-weight:bold;font-size:20px}
-#chat{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
-.msg{max-width:85%;padding:10px 14px;border-radius:14px;white-space:pre-wrap;line-height:1.45}
-.me{align-self:flex-end;background:#005c4b}.ai{align-self:flex-start;background:#202c33}
-form{display:flex;gap:8px;padding:12px;background:#111b21}
-input{flex:1;padding:13px;border:0;border-radius:24px;font-size:16px}
-button{padding:0 20px;border:0;border-radius:24px;background:#00a884;color:#fff;font-size:16px}
-</style></head><body>
-<header>🤖 Kizzy Foggy AI</header>
-<div id="chat"><div class="msg ai">Habari! Mimi ni Kizzy Foggy AI. Niulize chochote 😊</div></div>
-<form id="f"><input id="i" placeholder="Andika ujumbe..." autocomplete="off"><button>Tuma</button></form>
+<html><head><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My AI</title>
+<style>body{font-family:sans-serif;background:#111;color:#fff;margin:0;padding:15px}
+#chat{height:75vh;overflow:auto} .me{color:#4fc3f7;margin:10px 0} .ai{color:#fff;margin:10px 0;white-space:pre-wrap}
+input{width:75%;padding:12px;border-radius:20px;border:0} button{padding:12px;border-radius:20px;border:0;background:#4fc3f7}</style></head>
+<body><h2>My AI 🤖</h2><div id="chat"></div>
+<input id="msg" placeholder="Andika hapa..."><button onclick="send()">Tuma</button>
 <script>
-const chat=document.getElementById('chat'),input=document.getElementById('i');
-let story='';
-function add(t,c){const d=document.createElement('div');d.className='msg '+c;d.textContent=t;chat.appendChild(d);chat.scrollTop=chat.scrollHeight;return d}
-document.getElementById('f').onsubmit=async e=>{
-e.preventDefault();const t=input.value.trim();if(!t)return;
-input.value='';add(t,'me');
-const wait=add('Inafikiria... subiri kidogo','ai');
-const prompt=story+'Mtumiaji: '+t+'\nKizzy Foggy AI:';
-const system='Wewe ni Kizzy Foggy AI, msaidizi rafiki kutoka Tanzania. Jibu kwa Kiswahili rahisi au lugha ya mtumiaji. Jibu swali la mwisho tu, usirudie mazungumzo.';
-try{
-const url='https://text.pollinations.ai/'+encodeURIComponent(prompt)+'?system='+encodeURIComponent(system);
-const r=await fetch(url);
-if(!r.ok)throw new Error(r.status);
-const text=(await r.text()).trim();
-wait.textContent=text;
-story=prompt+' '+text+'\n';
-if(story.length>3000)story=story.slice(-3000);
-}catch(err){wait.textContent='Samahani, imekwama ('+err.message+'). Subiri sekunde 45 ujaribu tena.'}
-chat.scrollTop=chat.scrollHeight;
-};
+const API_KEY=const API_KEY=localStorage.getItem('k')||prompt('Weka Gemini API key yako');
+localStorage.setItem('k',API_KEY);;
+async function send(){
+ let m=document.getElementById('msg').value; if(!m)return;
+ chat.innerHTML+=`<div class="me">Wewe: ${m}</div>`; msg.value='';
+ let r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${API_KEY}`,{
+ method:'POST',headers:{'Content-Type':'application/json'},
+ body:JSON.stringify({contents:[{parts:[{text:m}]}]})});
+ let d=await r.json();
+ let t=d.candidates?.[0]?.content?.parts?.[0]?.text||JSON.stringify(d);
+ chat.innerHTML+=`<div class="ai">AI: ${t}</div>`; chat.scrollTop=chat.scrollHeight;
+}
 </script></body></html>
