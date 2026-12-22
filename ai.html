@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="sw"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>KIZZY FOGGY AI — AI Assistant</title>
+<title>KIZZY FOGGY AI - AI Assistant</title>
 <script src="https://js.puter.com/v2/"></script>
 <style>
 *{box-sizing:border-box;font-family:Arial,sans-serif}body{margin:0;background:linear-gradient(180deg,#020617,#07142e 55%,#020617);color:#fff}
@@ -44,6 +44,18 @@ input[type=text]{flex:1;border:0;outline:none;padding:10px 8px;font-size:16px;mi
 .cta .btn{background:#fff;color:#0057ff}
 footer{text-align:center;padding:25px;color:#8fb3dd}
 .social{display:inline-block;color:#fff;padding:13px 22px;border-radius:30px;text-decoration:none;font-weight:bold;margin:6px}
+#demo{display:none;position:fixed;inset:0;z-index:100;background:#020617f2;overflow:auto;padding:20px}
+.demo-box{max-width:430px;margin:auto;text-align:center}
+.demo-box h2{color:#00b4ff}
+.step{display:none;background:linear-gradient(180deg,#07142e,#020617);border:1px solid #1d4e89;border-radius:26px;padding:28px 20px;box-shadow:0 0 45px #7c4dff66}
+.step.on{display:block}
+.step img{width:150px;height:150px;object-fit:cover;border-radius:24px;box-shadow:0 0 40px #7c4dff88}
+.step h3{font-size:26px;margin:18px 0 8px}
+.step p{color:#b6c7e2;line-height:1.6}
+.phone{background:#020617;border:1px solid #1d4e89;border-radius:20px;padding:16px;margin:18px 0;text-align:left}
+.phone .ai,.phone .me{font-size:15px}
+.demo-btns{display:flex;gap:10px;justify-content:center;margin-top:18px}
+.dots{font-size:22px;color:#38bdf8;letter-spacing:6px;margin-top:14px}
 @media(max-width:800px){.links{display:none}.hero{grid-template-columns:1fr;padding-top:30px}h1{font-size:46px}.cards{grid-template-columns:1fr}.cta{flex-direction:column;gap:18px;text-align:center}}
 </style></head><body>
 
@@ -55,13 +67,13 @@ footer{text-align:center;padding:25px;color:#8fb3dd}
 <div><img class="biglogo" src="IMG-20261222-WA4012.jpg"><br>
 <span class="badge">✦ Powered by KIZZY FOGGY</span>
 <h1><span>AI</span> Assistant</h1>
-<p>Your intelligent partner for work, learning and creativity. Chat, upload a photo and edit it with AI — in seconds.</p>
-<button class="btn" onclick="document.getElementById('msg').focus()">Try AI Assistant — It's Free →</button>
-<button class="btn white">▶ Watch Demo</button>
+<p>Your intelligent partner for work, learning and creativity. Chat, upload a photo and edit it with AI - in seconds.</p>
+<button class="btn" onclick="document.getElementById('msg').focus()">Try AI Assistant - It's Free →</button>
+<button class="btn white" onclick="openDemo()">▶ Watch Demo</button>
 <div class="stars"><b>★★★★★</b> <strong>4.9/5</strong> from 2,400+ users<br>✓ No credit card required &nbsp; ✓ Free to start &nbsp; ✓ Secure &amp; Private</div></div>
 
 <div class="chat" id="chatbox">
-<div class="chathead"><img class="mark" src="IMG-20261222-WA4012.jpg"><div><strong>KIZZY FOGGY AI</strong> <span class="dot"></span><br><small>Online — replies instantly</small></div><button id="expand">⛶ Kuza</button></div>
+<div class="chathead"><img class="mark" src="IMG-20261222-WA4012.jpg"><div><strong>KIZZY FOGGY AI</strong> <span class="dot"></span><br><small>Online - replies instantly</small></div><button id="expand">⛶ Kuza</button></div>
 <div id="chat"><div class="ai">Habari! Mimi ni KIZZY FOGGY AI 😊 Niulize chochote, au bonyeza 📷 upload picha uniambie nii-edit vipi.</div></div>
 <div id="preview"><img id="previmg"><small>Picha imechaguliwa, andika unataka ibadilishwe vipi</small><button id="clearimg">✕</button></div>
 <div class="bar">
@@ -93,7 +105,33 @@ footer{text-align:center;padding:25px;color:#8fb3dd}
 ✨ Powered by <strong>KIZZY FOGGY</strong>
 </footer>
 
+<div id="demo"><div class="demo-box">
+<h2>▶ Watch Demo</h2>
+<div class="step on"><img src="IMG-20261222-WA4012.jpg"><h3>Hatua ya 1</h3><p>Bonyeza <b>Try AI Assistant</b> kuanza kutumia KIZZY FOGGY AI.</p><div class="phone"><button class="btn" style="width:100%">Try AI Assistant - It's Free →</button></div></div>
+<div class="step"><img src="IMG-20261222-WA4012.jpg"><h3>Hatua ya 2</h3><p>Andika swali lako, au bonyeza 📷 upload picha uniambie nii-edit vipi.</p><div class="phone"><div class="ai">Habari! Mimi ni KIZZY FOGGY AI 😊 Niulize chochote.</div><div class="me">Nisaidie kutengeneza website</div></div></div>
+<div class="step"><img src="IMG-20261222-WA4012.jpg"><h3>Hatua ya 3</h3><p>Bonyeza <b>Send ➤</b>, pata jibu papo hapo. Unaweza pia kutumia 🎤 kuongea.</p><div class="phone"><div class="me">Badili background iwe beach 📷</div><div class="ai">Sawa! Na-edit picha yako... 🎨</div></div></div>
+<div class="dots" id="dots">●○○</div>
+<div class="demo-btns">
+<button class="btn white" onclick="moveDemo(-1)">← Nyuma</button>
+<button class="btn" id="nextBtn" onclick="moveDemo(1)">Mbele →</button>
+<button class="btn white" onclick="closeDemo()">✕ Funga</button>
+</div>
+</div></div>
+
 <script>
+let demoStep=0;
+const steps=document.querySelectorAll('.step');
+function showDemo(){
+ steps.forEach((s,i)=>s.classList.toggle('on',i===demoStep));
+ document.getElementById('dots').textContent='●○○'.split('').map((d,i)=>i===demoStep?'●':'○').join('');
+ document.getElementById('nextBtn').textContent=demoStep===2?'Anza Sasa →':'Mbele →';
+}
+function openDemo(){demoStep=0;showDemo();document.getElementById('demo').style.display='block';document.body.style.overflow='hidden';}
+function closeDemo(){document.getElementById('demo').style.display='none';document.body.style.overflow='';}
+function moveDemo(n){
+ if(n===1&&demoStep===2){closeDemo();document.getElementById('msg').focus();return;}
+ demoStep=Math.min(2,Math.max(0,demoStep+n));showDemo();
+}
 const chat=document.getElementById('chat'),msg=document.getElementById('msg'),
 file=document.getElementById('file'),preview=document.getElementById('preview'),
 previmg=document.getElementById('previmg'),chatbox=document.getElementById('chatbox'),
