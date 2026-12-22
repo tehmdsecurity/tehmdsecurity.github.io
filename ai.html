@@ -18,6 +18,9 @@ h1{font-size:64px;margin:18px 0}h1 span{color:#00b4ff;text-shadow:0 0 30px #0099
 .white{background:#0b1e3d;color:#fff;border:1px solid #1d4e89;margin-left:10px}
 .stars{margin-top:25px;color:#b6c7e2;line-height:1.7}.stars b{color:#ffb300}
 .chat{background:#07142e;border:1px solid #1d4e89;border-radius:24px;box-shadow:0 25px 60px #000c,0 0 40px #0066ff33;padding:20px}
+.chat.full{position:fixed;inset:0;z-index:99;border-radius:0;border:0;display:flex;flex-direction:column}
+.chat.full #chat{flex:1;height:auto}
+#expand{margin-left:auto;padding:10px 16px;border-radius:25px;border:0;background:linear-gradient(135deg,#0099ff,#0057ff);color:#fff;font-size:15px;font-weight:bold;cursor:pointer;flex:none}
 .chathead{display:flex;gap:12px;align-items:center;border-bottom:1px solid #1e3a5f;padding-bottom:14px}
 .dot{width:9px;height:9px;background:#00e676;border-radius:50%;display:inline-block;box-shadow:0 0 10px #00e676}
 #chat{height:330px;overflow:auto;padding:16px 4px}
@@ -57,8 +60,8 @@ footer{text-align:center;padding:25px;color:#8fb3dd}
 <button class="btn white">▶ Watch Demo</button>
 <div class="stars"><b>★★★★★</b> <strong>4.9/5</strong> from 2,400+ users<br>✓ No credit card required &nbsp; ✓ Free to start &nbsp; ✓ Secure &amp; Private</div></div>
 
-<div class="chat">
-<div class="chathead"><img class="mark" src="IMG-20261222-WA4012.jpg"><div><strong>KIZZY FOGGY AI</strong> <span class="dot"></span><br><small>Online — replies instantly</small></div></div>
+<div class="chat" id="chatbox">
+<div class="chathead"><img class="mark" src="IMG-20261222-WA4012.jpg"><div><strong>KIZZY FOGGY AI</strong> <span class="dot"></span><br><small>Online — replies instantly</small></div><button id="expand">⛶ Kuza</button></div>
 <div id="chat"><div class="ai">Habari! Mimi ni KIZZY FOGGY AI 😊 Niulize chochote, au bonyeza 📷 upload picha uniambie nii-edit vipi.</div></div>
 <div id="preview"><img id="previmg"><small>Picha imechaguliwa, andika unataka ibadilishwe vipi</small><button id="clearimg">✕</button></div>
 <div class="bar">
@@ -93,8 +96,15 @@ footer{text-align:center;padding:25px;color:#8fb3dd}
 <script>
 const chat=document.getElementById('chat'),msg=document.getElementById('msg'),
 file=document.getElementById('file'),preview=document.getElementById('preview'),
-previmg=document.getElementById('previmg');
+previmg=document.getElementById('previmg'),chatbox=document.getElementById('chatbox'),
+expand=document.getElementById('expand');
 let selectedFile=null;
+expand.onclick=()=>{
+ chatbox.classList.toggle('full');
+ expand.textContent=chatbox.classList.contains('full')?'✕ Funga':'⛶ Kuza';
+ document.body.style.overflow=chatbox.classList.contains('full')?'hidden':'';
+ chat.scrollTop=chat.scrollHeight;
+};
 document.getElementById('upload').onclick=()=>file.click();
 file.onchange=()=>{
  selectedFile=file.files[0]||null;
