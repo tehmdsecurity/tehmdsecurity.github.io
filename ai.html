@@ -5,12 +5,13 @@
 <script src="https://js.puter.com/v2/"></script>
 <style>
 *{box-sizing:border-box;font-family:Arial,sans-serif}body{margin:0;background:linear-gradient(180deg,#020617,#07142e 55%,#020617);color:#fff}
-nav{display:flex;justify-content:space-between;align-items:center;padding:16px 5%;background:#020617ee;position:sticky;top:0;z-index:9;border-bottom:1px solid #1e3a5f}
+nav{display:flex;justify-content:space-between;align-items:center;padding:14px 5%;background:#020617ee;position:sticky;top:0;z-index:9;border-bottom:1px solid #1e3a5f}
 .logo{display:flex;gap:10px;align-items:center;font-weight:bold;font-size:20px}
-.mark{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,#00b4ff,#7c4dff);color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;box-shadow:0 0 25px #0066ff88}
+.mark{width:46px;height:46px;border-radius:12px;object-fit:cover;box-shadow:0 0 25px #0066ff88}
 .logo span{color:#00b4ff}.links a{margin:0 12px;color:#dbeafe;text-decoration:none;font-size:14px}
 .btn{background:linear-gradient(135deg,#0099ff,#0057ff);color:#fff;border:0;padding:13px 20px;border-radius:10px;font-weight:bold;cursor:pointer;box-shadow:0 8px 25px #0066ff55}
-.hero{display:grid;grid-template-columns:1fr 1fr;gap:35px;padding:55px 5%;align-items:center;max-width:1250px;margin:auto}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:35px;padding:45px 5%;align-items:center;max-width:1250px;margin:auto}
+.biglogo{width:210px;height:210px;object-fit:cover;border-radius:28px;box-shadow:0 0 55px #7c4dff88;margin-bottom:20px}
 .badge{display:inline-block;background:#0b1e3d;border:1px solid #1d4e89;padding:8px 14px;border-radius:25px;color:#38bdf8;font-size:13px}
 h1{font-size:64px;margin:18px 0}h1 span{color:#00b4ff;text-shadow:0 0 30px #0099ff}
 .hero p{font-size:18px;line-height:1.6;color:#b6c7e2}
@@ -23,9 +24,14 @@ h1{font-size:64px;margin:18px 0}h1 span{color:#00b4ff;text-shadow:0 0 30px #0099
 .me,.ai{max-width:85%;padding:13px 16px;border-radius:18px;margin:10px 0;white-space:pre-wrap;line-height:1.55}
 .me{background:linear-gradient(135deg,#0099ff,#0057ff);margin-left:auto;border-bottom-right-radius:5px}
 .ai{background:#0b1e3d;border:1px solid #1e3a5f;border-bottom-left-radius:5px}
+.me img,.ai img{max-width:100%;border-radius:14px;display:block}
+.ai a{color:#38bdf8;font-weight:bold}
+#preview{display:none;align-items:center;gap:10px;padding:8px 4px}
+#preview img{width:55px;height:55px;object-fit:cover;border-radius:12px;border:2px solid #0099ff}
+#preview button{background:#3b1220;color:#ff8fa3;border:0;border-radius:50%;width:30px;height:30px;cursor:pointer}
 .bar{display:flex;gap:8px;border:1px solid #1d4e89;background:#020617;border-radius:30px;padding:6px}
-input{flex:1;border:0;outline:none;padding:10px 14px;font-size:16px;min-width:0;background:transparent;color:#fff}
-.round{width:46px;height:46px;border-radius:50%;border:0;background:#0b1e3d;color:#fff;font-size:19px;cursor:pointer}
+input[type=text]{flex:1;border:0;outline:none;padding:10px 8px;font-size:16px;min-width:0;background:transparent;color:#fff}
+.round{width:46px;height:46px;flex:none;border-radius:50%;border:0;background:#0b1e3d;color:#fff;font-size:19px;cursor:pointer}
 #send{background:linear-gradient(135deg,#0099ff,#0057ff)}
 .section{padding:45px 5%;max-width:1250px;margin:auto;text-align:center}
 .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:28px;text-align:left}
@@ -33,25 +39,32 @@ input{flex:1;border:0;outline:none;padding:10px 14px;font-size:16px;min-width:0;
 .icon{font-size:32px}.card p{color:#a9bedd;line-height:1.55}
 .cta{margin:25px 5% 50px;background:linear-gradient(135deg,#001b4d,#0057ff);border:1px solid #0099ff66;border-radius:22px;padding:34px;display:flex;justify-content:space-between;align-items:center}
 .cta .btn{background:#fff;color:#0057ff}
+footer{text-align:center;padding:25px;color:#8fb3dd}
 @media(max-width:800px){.links{display:none}.hero{grid-template-columns:1fr;padding-top:30px}h1{font-size:46px}.cards{grid-template-columns:1fr}.cta{flex-direction:column;gap:18px;text-align:center}}
 </style></head><body>
 
-<nav><div class="logo"><div class="mark">✨</div>KIZZY FOGGY <span>AI</span></div>
+<nav><div class="logo"><img class="mark" src="IMG-20261222-WA4012.jpg">KIZZY FOGGY <span>AI</span></div>
 <div class="links"><a href="#">Home</a><a href="#features">Features</a><a href="#">Solutions</a><a href="#">Pricing</a><a href="#">About</a></div>
 <button class="btn" onclick="document.getElementById('msg').focus()">Get Started Free →</button></nav>
 
 <section class="hero">
-<div><span class="badge">✦ Powered by Advanced AI Technology</span>
+<div><img class="biglogo" src="IMG-20261222-WA4012.jpg"><br>
+<span class="badge">✦ Powered by KIZZY FOGGY</span>
 <h1><span>AI</span> Assistant</h1>
-<p>Your intelligent partner for work, learning and creativity. Get instant answers, write better, automate tasks and make smarter decisions — in seconds.</p>
+<p>Your intelligent partner for work, learning and creativity. Chat, upload a photo and edit it with AI — in seconds.</p>
 <button class="btn" onclick="document.getElementById('msg').focus()">Try AI Assistant — It's Free →</button>
 <button class="btn white">▶ Watch Demo</button>
 <div class="stars"><b>★★★★★</b> <strong>4.9/5</strong> from 2,400+ users<br>✓ No credit card required &nbsp; ✓ Free to start &nbsp; ✓ Secure &amp; Private</div></div>
 
 <div class="chat">
-<div class="chathead"><div class="mark">✨</div><div><strong>AI Assistant</strong> <span class="dot"></span><br><small>Online — replies instantly</small></div></div>
-<div id="chat"><div class="ai">Habari! Mimi ni KIZZY FOGGY AI 😊 Niulize chochote, kwa Kiswahili au English.</div></div>
-<div class="bar"><input id="msg" placeholder="Ask anything..."><button class="round" id="mic">🎤</button><button class="round" id="send">➤</button></div>
+<div class="chathead"><img class="mark" src="IMG-20261222-WA4012.jpg"><div><strong>KIZZY FOGGY AI</strong> <span class="dot"></span><br><small>Online — replies instantly</small></div></div>
+<div id="chat"><div class="ai">Habari! Mimi ni KIZZY FOGGY AI 😊 Niulize chochote, au bonyeza 📷 upload picha uniambie nii-edit vipi.</div></div>
+<div id="preview"><img id="previmg"><small>Picha imechaguliwa, andika unataka ibadilishwe vipi</small><button id="clearimg">✕</button></div>
+<div class="bar">
+<button class="round" id="upload" title="Upload picha">📷</button>
+<input type="file" id="file" accept="image/*" hidden>
+<input type="text" id="msg" placeholder="Ask anything...">
+<button class="round" id="mic">🎤</button><button class="round" id="send">➤</button></div>
 </div></section>
 
 <section class="section" id="features"><span class="badge">WHY KIZZY FOGGY AI</span>
@@ -59,28 +72,62 @@ input{flex:1;border:0;outline:none;padding:10px 14px;font-size:16px;min-width:0;
 <p style="color:#a9bedd">Powerful features designed to help you work faster, think smarter and achieve more.</p>
 <div class="cards">
 <div class="card"><div class="icon">💬</div><h3>Smart Conversations</h3><p>Chat naturally in English or Swahili and get accurate, helpful answers anytime, anywhere.</p></div>
+<div class="card"><div class="icon">🖼️</div><h3>Photo Editing</h3><p>Upload your photo and tell AI how to edit it. Change background, clothes, style and more.</p></div>
 <div class="card"><div class="icon">✍️</div><h3>Content Creation</h3><p>Write emails, reports, blogs, proposals and more, perfectly tailored to your tone.</p></div>
-<div class="card"><div class="icon">📊</div><h3>Data Analysis</h3><p>Understand documents and data, and get clear insights and summaries in seconds.</p></div>
 <div class="card"><div class="icon">🛡️</div><h3>Secure &amp; Private</h3><p>Your conversations stay private and confidential.</p></div>
 </div></section>
 
 <div class="cta"><div><h2>Ready to experience the future of AI?</h2><p>Join thousands already using KIZZY FOGGY AI to work smarter.</p></div>
 <button class="btn" onclick="window.scrollTo({top:0,behavior:'smooth'})">Start Free Now →</button></div>
 
+<footer>✨ Powered by <strong>KIZZY FOGGY</strong></footer>
+
 <script>
-const chat=document.getElementById('chat'),msg=document.getElementById('msg');
+const chat=document.getElementById('chat'),msg=document.getElementById('msg'),
+file=document.getElementById('file'),preview=document.getElementById('preview'),
+previmg=document.getElementById('previmg');
+let selectedFile=null;
+
+document.getElementById('upload').onclick=()=>file.click();
+file.onchange=()=>{
+ selectedFile=file.files[0]||null;
+ if(selectedFile){previmg.src=URL.createObjectURL(selectedFile);preview.style.display='flex';msg.placeholder='I-edit vipi? Mfano: badili background iwe beach';msg.focus();}
+};
+document.getElementById('clearimg').onclick=()=>{
+ selectedFile=null;file.value='';preview.style.display='none';msg.placeholder='Ask anything...';
+};
+
+function bubble(cls){const d=document.createElement('div');d.className=cls;chat.appendChild(d);chat.scrollTop=chat.scrollHeight;return d;}
+
 async function send(){
- const m=msg.value.trim();if(!m)return;msg.value='';
- const me=document.createElement('div');me.className='me';me.textContent=m;chat.appendChild(me);
- const ai=document.createElement('div');ai.className='ai';ai.textContent='...';chat.appendChild(ai);
- chat.scrollTop=chat.scrollHeight;
+ const m=msg.value.trim();
+ if(!m&&!selectedFile)return;
+ msg.value='';
+
+ if(selectedFile){
+  const imgFile=selectedFile;
+  const me=bubble('me');
+  const im=document.createElement('img');im.src=URL.createObjectURL(imgFile);me.appendChild(im);
+  me.appendChild(document.createTextNode(m||'I-edit picha hii'));
+  document.getElementById('clearimg').click();
+  const ai=bubble('ai');ai.textContent='Na-edit picha yako, subiri kidogo... 🎨';
+  try{
+   const result=await puter.ai.txt2img(
+    (m||'Make this photo look professional and beautiful')+'. Keep the same person and face recognizable. High quality, realistic.',
+    {input_images:[imgFile]});
+   ai.textContent='';
+   const out=document.createElement('img');out.src=result.src||result.toString();ai.appendChild(out);
+   const a=document.createElement('a');a.href=out.src;a.download='kizzy-foggy-ai.jpg';a.textContent='⬇ Download picha';ai.appendChild(a);
+  }catch(e){ai.textContent='Error: '+(e.message||e);}
+  chat.scrollTop=chat.scrollHeight;return;
+ }
+
+ bubble('me').textContent=m;
+ const ai=bubble('ai');ai.textContent='...';
  try{
   const stream=await puter.ai.chat('Wewe ni KIZZY FOGGY AI, rafiki wa kidijitali. Jibu kwa lugha aliyotumia mtumiaji, kirafiki, emoji kidogo, kwa ufupi. Mwisho uliza swali dogo. Sasa jibu: '+m,{model:'gpt-4o-mini',stream:true});
   ai.textContent='';
-  for await(const part of stream){
-   ai.textContent+=part?.text||'';
-   chat.scrollTop=chat.scrollHeight;
-  }
+  for await(const part of stream){ai.textContent+=part?.text||'';chat.scrollTop=chat.scrollHeight;}
   if(!ai.textContent)ai.textContent='Samahani, jaribu tena 😅';
  }catch(e){ai.textContent='Error: '+(e.message||e);}
  chat.scrollTop=chat.scrollHeight;
