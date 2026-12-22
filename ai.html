@@ -53,7 +53,6 @@ footer{text-align:center;padding:25px;color:#8fb3dd}
 .step h3{font-size:26px;margin:18px 0 8px}
 .step p{color:#b6c7e2;line-height:1.6}
 .phone{background:#020617;border:1px solid #1d4e89;border-radius:20px;padding:16px;margin:18px 0;text-align:left}
-.phone .ai,.phone .me{font-size:15px}
 .demo-btns{display:flex;gap:10px;justify-content:center;margin-top:18px}
 .dots{font-size:22px;color:#38bdf8;letter-spacing:6px;margin-top:14px}
 @media(max-width:800px){.links{display:none}.hero{grid-template-columns:1fr;padding-top:30px}h1{font-size:46px}.cards{grid-template-columns:1fr}.cta{flex-direction:column;gap:18px;text-align:center}}
@@ -123,7 +122,7 @@ let demoStep=0;
 const steps=document.querySelectorAll('.step');
 function showDemo(){
  steps.forEach((s,i)=>s.classList.toggle('on',i===demoStep));
- document.getElementById('dots').textContent='●○○'.split('').map((d,i)=>i===demoStep?'●':'○').join('');
+ document.getElementById('dots').textContent=[0,1,2].map(i=>i===demoStep?'●':'○').join('');
  document.getElementById('nextBtn').textContent=demoStep===2?'Anza Sasa →':'Mbele →';
 }
 function openDemo(){demoStep=0;showDemo();document.getElementById('demo').style.display='block';document.body.style.overflow='hidden';}
@@ -170,17 +169,21 @@ async function send(){
    ai.textContent='';
    const out=document.createElement('img');out.src=result.src||result.toString();ai.appendChild(out);
    const a=document.createElement('a');a.href=out.src;a.download='kizzy-foggy-ai.jpg';a.textContent='⬇ Download picha';ai.appendChild(a);
-  }catch(e){ai.textContent='Error: '+(e.message||e);}
+  }catch(e){ai.textContent='Error: '+(e.message||JSON.stringify(e));}
   chat.scrollTop=chat.scrollHeight;return;
  }
  bubble('me').textContent=m;
  const ai=bubble('ai');ai.textContent='...';
  try{
-  const stream=await puter.ai.chat('Wewe ni KIZZY FOGGY AI, rafiki wa kidijitali. Jibu kwa lugha aliyotumia mtumiaji, kirafiki, emoji kidogo, kwa ufupi. Mwisho uliza swali dogo. Sasa jibu: '+m,{model:'gpt-4o-mini',stream:true});
+  const stream=await puter.ai.chat('Wewe ni KIZZY FOGGY AI, rafiki wa kidijitali. Jibu kwa lugha aliyotumia mtumiaji, kirafiki, emoji kidogo, kwa ufupi. Mwisho uliza swali dogo. Sasa jibu: '+m,{stream:true});
   ai.textContent='';
-  for await(const part of stream){ai.textContent+=part?.text||'';chat.scrollTop=chat.scrollHeight;}
+  for await(const part of stream){
+   if(part?.type==='error')throw new Error(part.message);
+   ai.textContent+=part?.text||'';
+   chat.scrollTop=chat.scrollHeight;
+  }
   if(!ai.textContent)ai.textContent='Samahani, jaribu tena 😅';
- }catch(e){ai.textContent='Error: '+(e.message||e);}
+ }catch(e){ai.textContent='Error: '+(e.message||JSON.stringify(e));}
  chat.scrollTop=chat.scrollHeight;
 }
 document.getElementById('send').onclick=send;
