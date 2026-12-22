@@ -40,6 +40,7 @@ input[type=text]{flex:1;border:0;outline:none;padding:10px 8px;font-size:16px;mi
 .cta{margin:25px 5% 50px;background:linear-gradient(135deg,#001b4d,#0057ff);border:1px solid #0099ff66;border-radius:22px;padding:34px;display:flex;justify-content:space-between;align-items:center}
 .cta .btn{background:#fff;color:#0057ff}
 footer{text-align:center;padding:25px;color:#8fb3dd}
+.social{display:inline-block;color:#fff;padding:13px 22px;border-radius:30px;text-decoration:none;font-weight:bold;margin:6px}
 @media(max-width:800px){.links{display:none}.hero{grid-template-columns:1fr;padding-top:30px}h1{font-size:46px}.cards{grid-template-columns:1fr}.cta{flex-direction:column;gap:18px;text-align:center}}
 </style></head><body>
 
@@ -80,7 +81,13 @@ footer{text-align:center;padding:25px;color:#8fb3dd}
 <div class="cta"><div><h2>Ready to experience the future of AI?</h2><p>Join thousands already using KIZZY FOGGY AI to work smarter.</p></div>
 <button class="btn" onclick="window.scrollTo({top:0,behavior:'smooth'})">Start Free Now →</button></div>
 
-<footer>✨ Powered by <strong>KIZZY FOGGY</strong></footer>
+<footer>
+<p>
+<a class="social" style="background:#1877f2" href="https://www.facebook.com/profile.php?id=61575168694911" target="_blank">f Facebook</a>
+<a class="social" style="background:#25d366" href="https://whatsapp.com/channel/0029VbExLK0Fsn0bEGY5Xk1P" target="_blank">💬 WhatsApp Channel</a>
+</p>
+✨ Powered by <strong>KIZZY FOGGY</strong>
+</footer>
 
 <script>
 const chat=document.getElementById('chat'),msg=document.getElementById('msg'),
@@ -96,14 +103,12 @@ file.onchange=()=>{
 document.getElementById('clearimg').onclick=()=>{
  selectedFile=null;file.value='';preview.style.display='none';msg.placeholder='Ask anything...';
 };
-
 function bubble(cls){const d=document.createElement('div');d.className=cls;chat.appendChild(d);chat.scrollTop=chat.scrollHeight;return d;}
 
 async function send(){
  const m=msg.value.trim();
  if(!m&&!selectedFile)return;
  msg.value='';
-
  if(selectedFile){
   const imgFile=selectedFile;
   const me=bubble('me');
@@ -121,7 +126,6 @@ async function send(){
   }catch(e){ai.textContent='Error: '+(e.message||e);}
   chat.scrollTop=chat.scrollHeight;return;
  }
-
  bubble('me').textContent=m;
  const ai=bubble('ai');ai.textContent='...';
  try{
