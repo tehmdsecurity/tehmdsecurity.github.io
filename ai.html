@@ -82,6 +82,7 @@ footer{text-align:center;padding:25px;color:#8fb3dd}
 <button class="btn" onclick="window.scrollTo({top:0,behavior:'smooth'})">Start Free Now →</button></div>
 
 <footer>
+<h3 style="color:#fff">Follow Us On</h3>
 <p>
 <a class="social" style="background:#1877f2" href="https://www.facebook.com/profile.php?id=61575168694911" target="_blank">f Facebook</a>
 <a class="social" style="background:#25d366" href="https://whatsapp.com/channel/0029VbExLK0Fsn0bEGY5Xk1P" target="_blank">💬 WhatsApp Channel</a>
@@ -94,7 +95,6 @@ const chat=document.getElementById('chat'),msg=document.getElementById('msg'),
 file=document.getElementById('file'),preview=document.getElementById('preview'),
 previmg=document.getElementById('previmg');
 let selectedFile=null;
-
 document.getElementById('upload').onclick=()=>file.click();
 file.onchange=()=>{
  selectedFile=file.files[0]||null;
@@ -104,7 +104,6 @@ document.getElementById('clearimg').onclick=()=>{
  selectedFile=null;file.value='';preview.style.display='none';msg.placeholder='Ask anything...';
 };
 function bubble(cls){const d=document.createElement('div');d.className=cls;chat.appendChild(d);chat.scrollTop=chat.scrollHeight;return d;}
-
 async function send(){
  const m=msg.value.trim();
  if(!m&&!selectedFile)return;
